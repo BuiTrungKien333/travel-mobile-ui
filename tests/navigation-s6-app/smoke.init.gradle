@@ -1,0 +1,8 @@
+gradle.beforeProject { project ->
+    project.plugins.withId('com.android.application') {
+        project.extensions.getByName('androidComponents').finalizeDsl { android ->
+            android.defaultConfig.applicationId = 'com.travel.mobile.s6smoke'
+            project.android.sourceSets.release.manifest.srcFile(new File(project.rootProject.projectDir.parentFile, 'tests/navigation-s6-app/SmokeManifest.xml'))
+        }
+    }
+}

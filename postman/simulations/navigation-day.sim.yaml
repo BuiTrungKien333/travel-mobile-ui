@@ -1,0 +1,6 @@
+simulation: navigation-day
+routing: header
+mocks:
+  - name: navigation-mobile
+    routeKey: navigation
+    path: ../mocks/navigation-mobile/day.config.yaml

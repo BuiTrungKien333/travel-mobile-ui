@@ -1,0 +1,1137 @@
+{
+  "routeId": "11000000-0000-4000-8000-000000000001",
+  "generatedAt": "2026-11-23T10:00:00Z",
+  "vehicle": "DRIVE",
+  "waypoints": [
+    {
+      "name": null,
+      "latitude": 21.0285,
+      "longitude": 105.8542
+    },
+    {
+      "name": "Hà Nội — mẫu kiểm thử",
+      "latitude": 21.0278,
+      "longitude": 105.8342
+    }
+  ],
+  "placeIds": [],
+  "distanceMeters": 3500,
+  "durationSeconds": 244.206,
+  "provider": "geoapify-routing",
+  "preference": "FASTEST_AVAILABLE",
+  "dataAvailability": {
+    "speedLimits": "UNKNOWN",
+    "roadAlerts": "UNKNOWN"
+  },
+  "attributions": [
+    "Mẫu công khai S0 dùng để kiểm thử",
+    "Powered by Geoapify",
+    "© OpenStreetMap contributors"
+  ],
+  "legs": [
+    {
+      "distanceMeters": 3500,
+      "durationSeconds": 244.206,
+      "geometry": [
+        {
+          "latitude": 21.028501,
+          "longitude": 105.853875
+        },
+        {
+          "latitude": 21.028504,
+          "longitude": 105.853864
+        },
+        {
+          "latitude": 21.028505,
+          "longitude": 105.853854
+        },
+        {
+          "latitude": 21.028518,
+          "longitude": 105.853772
+        },
+        {
+          "latitude": 21.028535,
+          "longitude": 105.853775
+        },
+        {
+          "latitude": 21.028695,
+          "longitude": 105.853797
+        },
+        {
+          "latitude": 21.028716,
+          "longitude": 105.8538
+        },
+        {
+          "latitude": 21.028764,
+          "longitude": 105.853805
+        },
+        {
+          "latitude": 21.028813,
+          "longitude": 105.853812
+        },
+        {
+          "latitude": 21.028881,
+          "longitude": 105.853816
+        },
+        {
+          "latitude": 21.02898,
+          "longitude": 105.853822
+        },
+        {
+          "latitude": 21.029164,
+          "longitude": 105.853835
+        },
+        {
+          "latitude": 21.02946,
+          "longitude": 105.853848
+        },
+        {
+          "latitude": 21.029508,
+          "longitude": 105.853851
+        },
+        {
+          "latitude": 21.029539,
+          "longitude": 105.853852
+        },
+        {
+          "latitude": 21.0303,
+          "longitude": 105.853886
+        },
+        {
+          "latitude": 21.030371,
+          "longitude": 105.853889
+        },
+        {
+          "latitude": 21.030417,
+          "longitude": 105.85385
+        },
+        {
+          "latitude": 21.030479,
+          "longitude": 105.853824
+        },
+        {
+          "latitude": 21.030555,
+          "longitude": 105.853788
+        },
+        {
+          "latitude": 21.030613,
+          "longitude": 105.853756
+        },
+        {
+          "latitude": 21.03068,
+          "longitude": 105.853713
+        },
+        {
+          "latitude": 21.03071,
+          "longitude": 105.853687
+        },
+        {
+          "latitude": 21.030742,
+          "longitude": 105.853656
+        },
+        {
+          "latitude": 21.030766,
+          "longitude": 105.853639
+        },
+        {
+          "latitude": 21.030784,
+          "longitude": 105.853628
+        },
+        {
+          "latitude": 21.031165,
+          "longitude": 105.8534
+        },
+        {
+          "latitude": 21.031185,
+          "longitude": 105.853387
+        },
+        {
+          "latitude": 21.031309,
+          "longitude": 105.853343
+        },
+        {
+          "latitude": 21.031356,
+          "longitude": 105.853319
+        },
+        {
+          "latitude": 21.031552,
+          "longitude": 105.853194
+        },
+        {
+          "latitude": 21.031594,
+          "longitude": 105.853164
+        },
+        {
+          "latitude": 21.031632,
+          "longitude": 105.853133
+        },
+        {
+          "latitude": 21.031646,
+          "longitude": 105.853111
+        },
+        {
+          "latitude": 21.031698,
+          "longitude": 105.853009
+        },
+        {
+          "latitude": 21.031751,
+          "longitude": 105.852969
+        },
+        {
+          "latitude": 21.03176,
+          "longitude": 105.852905
+        },
+        {
+          "latitude": 21.031813,
+          "longitude": 105.852489
+        },
+        {
+          "latitude": 21.031874,
+          "longitude": 105.852011
+        },
+        {
+          "latitude": 21.031877,
+          "longitude": 105.851989
+        },
+        {
+          "latitude": 21.03188,
+          "longitude": 105.851958
+        },
+        {
+          "latitude": 21.03188,
+          "longitude": 105.851925
+        },
+        {
+          "latitude": 21.031856,
+          "longitude": 105.851885
+        },
+        {
+          "latitude": 21.03187,
+          "longitude": 105.851756
+        },
+        {
+          "latitude": 21.031867,
+          "longitude": 105.851636
+        },
+        {
+          "latitude": 21.031849,
+          "longitude": 105.851553
+        },
+        {
+          "latitude": 21.03182,
+          "longitude": 105.85146
+        },
+        {
+          "latitude": 21.031798,
+          "longitude": 105.851358
+        },
+        {
+          "latitude": 21.031754,
+          "longitude": 105.851327
+        },
+        {
+          "latitude": 21.031735,
+          "longitude": 105.851313
+        },
+        {
+          "latitude": 21.031632,
+          "longitude": 105.851214
+        },
+        {
+          "latitude": 21.031575,
+          "longitude": 105.85116
+        },
+        {
+          "latitude": 21.031487,
+          "longitude": 105.8511
+        },
+        {
+          "latitude": 21.031443,
+          "longitude": 105.851068
+        },
+        {
+          "latitude": 21.031404,
+          "longitude": 105.851012
+        },
+        {
+          "latitude": 21.031326,
+          "longitude": 105.850993
+        },
+        {
+          "latitude": 21.031248,
+          "longitude": 105.850955
+        },
+        {
+          "latitude": 21.031136,
+          "longitude": 105.850936
+        },
+        {
+          "latitude": 21.031075,
+          "longitude": 105.850933
+        },
+        {
+          "latitude": 21.031013,
+          "longitude": 105.85094
+        },
+        {
+          "latitude": 21.030868,
+          "longitude": 105.850974
+        },
+        {
+          "latitude": 21.030811,
+          "longitude": 105.85099
+        },
+        {
+          "latitude": 21.030741,
+          "longitude": 105.851009
+        },
+        {
+          "latitude": 21.030598,
+          "longitude": 105.851046
+        },
+        {
+          "latitude": 21.03047,
+          "longitude": 105.851079
+        },
+        {
+          "latitude": 21.030311,
+          "longitude": 105.85111
+        },
+        {
+          "latitude": 21.030282,
+          "longitude": 105.851117
+        },
+        {
+          "latitude": 21.029272,
+          "longitude": 105.851361
+        },
+        {
+          "latitude": 21.029157,
+          "longitude": 105.851383
+        },
+        {
+          "latitude": 21.029138,
+          "longitude": 105.851387
+        },
+        {
+          "latitude": 21.029055,
+          "longitude": 105.851397
+        },
+        {
+          "latitude": 21.028962,
+          "longitude": 105.851401
+        },
+        {
+          "latitude": 21.028878,
+          "longitude": 105.851401
+        },
+        {
+          "latitude": 21.028785,
+          "longitude": 105.851395
+        },
+        {
+          "latitude": 21.028529,
+          "longitude": 105.851344
+        },
+        {
+          "latitude": 21.028362,
+          "longitude": 105.8513
+        },
+        {
+          "latitude": 21.028286,
+          "longitude": 105.851277
+        },
+        {
+          "latitude": 21.028254,
+          "longitude": 105.851265
+        },
+        {
+          "latitude": 21.028173,
+          "longitude": 105.851236
+        },
+        {
+          "latitude": 21.028151,
+          "longitude": 105.851227
+        },
+        {
+          "latitude": 21.02801,
+          "longitude": 105.851186
+        },
+        {
+          "latitude": 21.027897,
+          "longitude": 105.851162
+        },
+        {
+          "latitude": 21.027826,
+          "longitude": 105.851153
+        },
+        {
+          "latitude": 21.027777,
+          "longitude": 105.851157
+        },
+        {
+          "latitude": 21.027735,
+          "longitude": 105.851166
+        },
+        {
+          "latitude": 21.02771,
+          "longitude": 105.851173
+        },
+        {
+          "latitude": 21.026756,
+          "longitude": 105.851431
+        },
+        {
+          "latitude": 21.026734,
+          "longitude": 105.851437
+        },
+        {
+          "latitude": 21.026169,
+          "longitude": 105.851579
+        },
+        {
+          "latitude": 21.026154,
+          "longitude": 105.851582
+        },
+        {
+          "latitude": 21.026149,
+          "longitude": 105.851584
+        },
+        {
+          "latitude": 21.026063,
+          "longitude": 105.851613
+        },
+        {
+          "latitude": 21.026013,
+          "longitude": 105.851637
+        },
+        {
+          "latitude": 21.025945,
+          "longitude": 105.851679
+        },
+        {
+          "latitude": 21.026019,
+          "longitude": 105.851439
+        },
+        {
+          "latitude": 21.026021,
+          "longitude": 105.851433
+        },
+        {
+          "latitude": 21.02603,
+          "longitude": 105.851398
+        },
+        {
+          "latitude": 21.026232,
+          "longitude": 105.850675
+        },
+        {
+          "latitude": 21.026236,
+          "longitude": 105.850662
+        },
+        {
+          "latitude": 21.026257,
+          "longitude": 105.85059
+        },
+        {
+          "latitude": 21.026261,
+          "longitude": 105.850573
+        },
+        {
+          "latitude": 21.02629,
+          "longitude": 105.850472
+        },
+        {
+          "latitude": 21.026361,
+          "longitude": 105.850226
+        },
+        {
+          "latitude": 21.026367,
+          "longitude": 105.850203
+        },
+        {
+          "latitude": 21.026396,
+          "longitude": 105.850099
+        },
+        {
+          "latitude": 21.026433,
+          "longitude": 105.849967
+        },
+        {
+          "latitude": 21.026586,
+          "longitude": 105.84942
+        },
+        {
+          "latitude": 21.026797,
+          "longitude": 105.848671
+        },
+        {
+          "latitude": 21.026869,
+          "longitude": 105.848385
+        },
+        {
+          "latitude": 21.026966,
+          "longitude": 105.848053
+        },
+        {
+          "latitude": 21.026994,
+          "longitude": 105.847959
+        },
+        {
+          "latitude": 21.027044,
+          "longitude": 105.84779
+        },
+        {
+          "latitude": 21.027079,
+          "longitude": 105.847668
+        },
+        {
+          "latitude": 21.027264,
+          "longitude": 105.847031
+        },
+        {
+          "latitude": 21.027507,
+          "longitude": 105.846125
+        },
+        {
+          "latitude": 21.027544,
+          "longitude": 105.845987
+        },
+        {
+          "latitude": 21.027575,
+          "longitude": 105.845865
+        },
+        {
+          "latitude": 21.027898,
+          "longitude": 105.844726
+        },
+        {
+          "latitude": 21.028009,
+          "longitude": 105.844366
+        },
+        {
+          "latitude": 21.028067,
+          "longitude": 105.844203
+        },
+        {
+          "latitude": 21.028171,
+          "longitude": 105.843957
+        },
+        {
+          "latitude": 21.028235,
+          "longitude": 105.84378
+        },
+        {
+          "latitude": 21.028256,
+          "longitude": 105.843716
+        },
+        {
+          "latitude": 21.028277,
+          "longitude": 105.843653
+        },
+        {
+          "latitude": 21.028313,
+          "longitude": 105.84355
+        },
+        {
+          "latitude": 21.028345,
+          "longitude": 105.84347
+        },
+        {
+          "latitude": 21.028379,
+          "longitude": 105.843394
+        },
+        {
+          "latitude": 21.028427,
+          "longitude": 105.843329
+        },
+        {
+          "latitude": 21.028754,
+          "longitude": 105.843009
+        },
+        {
+          "latitude": 21.028815,
+          "longitude": 105.842948
+        },
+        {
+          "latitude": 21.029103,
+          "longitude": 105.842666
+        },
+        {
+          "latitude": 21.0292,
+          "longitude": 105.842571
+        },
+        {
+          "latitude": 21.029478,
+          "longitude": 105.842298
+        },
+        {
+          "latitude": 21.029548,
+          "longitude": 105.842229
+        },
+        {
+          "latitude": 21.029717,
+          "longitude": 105.842064
+        },
+        {
+          "latitude": 21.029895,
+          "longitude": 105.841889
+        },
+        {
+          "latitude": 21.029934,
+          "longitude": 105.841815
+        },
+        {
+          "latitude": 21.030152,
+          "longitude": 105.841599
+        },
+        {
+          "latitude": 21.030367,
+          "longitude": 105.841386
+        },
+        {
+          "latitude": 21.030496,
+          "longitude": 105.841258
+        },
+        {
+          "latitude": 21.030708,
+          "longitude": 105.841049
+        },
+        {
+          "latitude": 21.030757,
+          "longitude": 105.840795
+        },
+        {
+          "latitude": 21.030789,
+          "longitude": 105.840625
+        },
+        {
+          "latitude": 21.030837,
+          "longitude": 105.840374
+        },
+        {
+          "latitude": 21.031133,
+          "longitude": 105.838839
+        },
+        {
+          "latitude": 21.031156,
+          "longitude": 105.838715
+        },
+        {
+          "latitude": 21.031175,
+          "longitude": 105.838607
+        },
+        {
+          "latitude": 21.031197,
+          "longitude": 105.838502
+        },
+        {
+          "latitude": 21.031356,
+          "longitude": 105.837677
+        },
+        {
+          "latitude": 21.031464,
+          "longitude": 105.837117
+        },
+        {
+          "latitude": 21.031604,
+          "longitude": 105.836384
+        },
+        {
+          "latitude": 21.031627,
+          "longitude": 105.836269
+        },
+        {
+          "latitude": 21.031517,
+          "longitude": 105.83625
+        },
+        {
+          "latitude": 21.031181,
+          "longitude": 105.836191
+        },
+        {
+          "latitude": 21.030881,
+          "longitude": 105.836139
+        },
+        {
+          "latitude": 21.030812,
+          "longitude": 105.836087
+        },
+        {
+          "latitude": 21.030546,
+          "longitude": 105.836042
+        },
+        {
+          "latitude": 21.030479,
+          "longitude": 105.836021
+        },
+        {
+          "latitude": 21.030459,
+          "longitude": 105.836006
+        },
+        {
+          "latitude": 21.030317,
+          "longitude": 105.835924
+        },
+        {
+          "latitude": 21.0292,
+          "longitude": 105.835141
+        },
+        {
+          "latitude": 21.029106,
+          "longitude": 105.835075
+        },
+        {
+          "latitude": 21.028819,
+          "longitude": 105.834871
+        },
+        {
+          "latitude": 21.027894,
+          "longitude": 105.834214
+        },
+        {
+          "latitude": 21.027831,
+          "longitude": 105.834173
+        }
+      ],
+      "steps": [
+        {
+          "fromIndex": 0,
+          "toIndex": 2,
+          "distanceMeters": 2,
+          "durationSeconds": 0.7254545454545455,
+          "maneuver": {
+            "type": "StartAt",
+            "streets": [],
+            "roundaboutExit": null
+          }
+        },
+        {
+          "fromIndex": 2,
+          "toIndex": 3,
+          "distanceMeters": 9,
+          "durationSeconds": 3.264545454545455,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 3,
+          "toIndex": 4,
+          "distanceMeters": 2,
+          "durationSeconds": 0.13999999999999999,
+          "maneuver": {
+            "type": "Right",
+            "streets": [
+              "Phố Đinh Tiên Hoàng"
+            ],
+            "roundaboutExit": null
+          }
+        },
+        {
+          "fromIndex": 4,
+          "toIndex": 7,
+          "distanceMeters": 26,
+          "durationSeconds": 1.82,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 7,
+          "toIndex": 8,
+          "distanceMeters": 5,
+          "durationSeconds": 0.35,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 8,
+          "toIndex": 11,
+          "distanceMeters": 39,
+          "durationSeconds": 2.73,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 11,
+          "toIndex": 13,
+          "distanceMeters": 38,
+          "durationSeconds": 2.66,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 13,
+          "toIndex": 14,
+          "distanceMeters": 3,
+          "durationSeconds": 0.21,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 14,
+          "toIndex": 15,
+          "distanceMeters": 85,
+          "durationSeconds": 5.95,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 15,
+          "toIndex": 16,
+          "distanceMeters": 8,
+          "durationSeconds": 0.5599999999999999,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 16,
+          "toIndex": 24,
+          "distanceMeters": 51,
+          "durationSeconds": 3.13635593220339,
+          "maneuver": {
+            "type": "SlightLeft",
+            "streets": [
+              "Phố Đinh Tiên Hoàng"
+            ],
+            "roundaboutExit": null
+          }
+        },
+        {
+          "fromIndex": 24,
+          "toIndex": 25,
+          "distanceMeters": 2,
+          "durationSeconds": 0.12299435028248587,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 25,
+          "toIndex": 27,
+          "distanceMeters": 51,
+          "durationSeconds": 3.13635593220339,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 27,
+          "toIndex": 28,
+          "distanceMeters": 15,
+          "durationSeconds": 0.922457627118644,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 28,
+          "toIndex": 30,
+          "distanceMeters": 31,
+          "durationSeconds": 1.906412429378531,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 30,
+          "toIndex": 31,
+          "distanceMeters": 6,
+          "durationSeconds": 0.36898305084745764,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 31,
+          "toIndex": 33,
+          "distanceMeters": 8,
+          "durationSeconds": 0.4919774011299435,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 33,
+          "toIndex": 35,
+          "distanceMeters": 19,
+          "durationSeconds": 1.1684463276836157,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 35,
+          "toIndex": 37,
+          "distanceMeters": 50,
+          "durationSeconds": 3.074858757062147,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 37,
+          "toIndex": 41,
+          "distanceMeters": 59,
+          "durationSeconds": 3.628333333333333,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 41,
+          "toIndex": 46,
+          "distanceMeters": 50,
+          "durationSeconds": 3.074858757062147,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 46,
+          "toIndex": 47,
+          "distanceMeters": 11,
+          "durationSeconds": 0.6764689265536723,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 47,
+          "toIndex": 53,
+          "distanceMeters": 50,
+          "durationSeconds": 3.203230543318649,
+          "maneuver": {
+            "type": "SlightLeft",
+            "streets": [
+              "Phố Lê Thái Tổ"
+            ],
+            "roundaboutExit": null
+          }
+        },
+        {
+          "fromIndex": 53,
+          "toIndex": 65,
+          "distanceMeters": 132,
+          "durationSeconds": 8.456528634361234,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 65,
+          "toIndex": 75,
+          "distanceMeters": 221,
+          "durationSeconds": 14.15827900146843,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 75,
+          "toIndex": 76,
+          "distanceMeters": 9,
+          "durationSeconds": 0.5765814977973568,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 76,
+          "toIndex": 80,
+          "distanceMeters": 32,
+          "durationSeconds": 2.0500675477239354,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 80,
+          "toIndex": 84,
+          "distanceMeters": 31,
+          "durationSeconds": 1.9860029368575625,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 84,
+          "toIndex": 85,
+          "distanceMeters": 3,
+          "durationSeconds": 0.19219383259911896,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 85,
+          "toIndex": 87,
+          "distanceMeters": 112,
+          "durationSeconds": 7.175236417033774,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 87,
+          "toIndex": 92,
+          "distanceMeters": 83,
+          "durationSeconds": 5.317362701908958,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 92,
+          "toIndex": 93,
+          "distanceMeters": 9,
+          "durationSeconds": 0.5765814977973568,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 93,
+          "toIndex": 95,
+          "distanceMeters": 27,
+          "durationSeconds": 1.8987277070063693,
+          "maneuver": {
+            "type": "Right",
+            "streets": [
+              "Phố Tràng Thi"
+            ],
+            "roundaboutExit": null
+          }
+        },
+        {
+          "fromIndex": 95,
+          "toIndex": 96,
+          "distanceMeters": 4,
+          "durationSeconds": 0.28129299363057325,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 96,
+          "toIndex": 100,
+          "distanceMeters": 89,
+          "durationSeconds": 6.258769108280254,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 100,
+          "toIndex": 101,
+          "distanceMeters": 11,
+          "durationSeconds": 0.7735557324840764,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 101,
+          "toIndex": 103,
+          "distanceMeters": 29,
+          "durationSeconds": 2.0393742038216556,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 103,
+          "toIndex": 108,
+          "distanceMeters": 197,
+          "durationSeconds": 13.853679936305731,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 108,
+          "toIndex": 110,
+          "distanceMeters": 46,
+          "durationSeconds": 3.234869426751592,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 110,
+          "toIndex": 114,
+          "distanceMeters": 199,
+          "durationSeconds": 13.994326433121017,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 114,
+          "toIndex": 117,
+          "distanceMeters": 152,
+          "durationSeconds": 10.689133757961782,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 117,
+          "toIndex": 118,
+          "distanceMeters": 39,
+          "durationSeconds": 2.742606687898089,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 118,
+          "toIndex": 122,
+          "distanceMeters": 73,
+          "durationSeconds": 5.133597133757961,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 122,
+          "toIndex": 135,
+          "distanceMeters": 266,
+          "durationSeconds": 18.705984076433122,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 135,
+          "toIndex": 136,
+          "distanceMeters": 9,
+          "durationSeconds": 0.6329092356687898,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 136,
+          "toIndex": 139,
+          "distanceMeters": 85,
+          "durationSeconds": 5.977476114649681,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 139,
+          "toIndex": 140,
+          "distanceMeters": 32,
+          "durationSeconds": 2.250343949044586,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 140,
+          "toIndex": 144,
+          "distanceMeters": 234,
+          "durationSeconds": 15.148956521739132,
+          "maneuver": {
+            "type": "SlightLeft",
+            "streets": [
+              "Phố Trần Phú"
+            ],
+            "roundaboutExit": null
+          }
+        },
+        {
+          "fromIndex": 144,
+          "toIndex": 145,
+          "distanceMeters": 13,
+          "durationSeconds": 0.841608695652174,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 145,
+          "toIndex": 150,
+          "distanceMeters": 247,
+          "durationSeconds": 15.990565217391307,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 150,
+          "toIndex": 151,
+          "distanceMeters": 12,
+          "durationSeconds": 0.7768695652173914,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 151,
+          "toIndex": 153,
+          "distanceMeters": 50,
+          "durationSeconds": 4.079209979209979,
+          "maneuver": {
+            "type": "Left",
+            "streets": [
+              "Phố Chu Văn An"
+            ],
+            "roundaboutExit": null
+          }
+        },
+        {
+          "fromIndex": 153,
+          "toIndex": 157,
+          "distanceMeters": 81,
+          "durationSeconds": 6.6083201663201665,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 157,
+          "toIndex": 159,
+          "distanceMeters": 21,
+          "durationSeconds": 1.7132681912681913,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 159,
+          "toIndex": 163,
+          "distanceMeters": 323,
+          "durationSeconds": 26.351696465696463,
+          "maneuver": null
+        },
+        {
+          "fromIndex": 164,
+          "toIndex": 164,
+          "distanceMeters": 0,
+          "durationSeconds": 0,
+          "maneuver": {
+            "type": "DestinationReached",
+            "streets": [],
+            "roundaboutExit": null
+          }
+        }
+      ]
+    }
+  ]
+}

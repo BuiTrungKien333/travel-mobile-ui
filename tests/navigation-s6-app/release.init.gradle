@@ -1,0 +1,9 @@
+gradle.beforeProject { project ->
+    project.plugins.withId('com.android.application') {
+        project.extensions.getByName('androidComponents').finalizeDsl { android ->
+            android.defaultConfig.applicationId = 'com.travel.mobile.s6qa'
+            project.android.sourceSets.release.manifest.srcFile(new File(project.rootProject.projectDir.parentFile, 'tests/navigation-s6-app/AndroidManifest.xml'))
+            project.extensions.getByName('react').entryFile.set(new File(project.rootProject.projectDir.parentFile, 'tests/navigation-s6-app/entry.tsx'))
+        }
+    }
+}

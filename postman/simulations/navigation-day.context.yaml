@@ -1,0 +1,19 @@
+purpose:
+  stands_in_for: The authenticated backend navigation endpoint for one saved day with an origin, visit and return.
+  unblocks: Running the real shared Axios client and navigation response validation over local HTTP.
+assumptions:
+  - id: ordered-day-contract
+    status: supported
+    claim: includeDayOrigin adds an initial leg without consuming an itinerary visit; the return leg accepts the completed visit count.
+    reason: The backend derives the origin and visits from the owned saved day; the stand-in implements this bounded fixture only.
+    verification: On 2026-11-29 the backend navigation/provider suites passed 14 tests. verify-day-navigation-http.ts passed with the real shared Axios client against the local Node stand-in, covering both vehicles, origin/visits/return and a stale-day 409. Postman simulation failed before listening because its managed Private Cloud registry manifest could not be read; no Postman simulation pass is claimed.
+    source: D:/WWW_JAVA/travel-system/backend/src/main/java/com/travel/maps/service/NavigationService.java; scripts/verify-day-navigation-http.ts
+    updated_at: '2026-11-29'
+  - id: real-navigation-coverage
+    status: unknown
+    claim: The contract fixture establishes road accuracy, traffic, real device GPS or speech quality.
+    reason: Its straight-line geometry and public sample points are synthetic test data. It never calls Geoapify or device sensors.
+    verification: Not established by this simulation; device and real-road checks remain separate.
+    source: postman/mocks/navigation-mobile/day.js
+    updated_at: '2026-11-29'
+fingerprints: []

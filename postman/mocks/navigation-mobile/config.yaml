@@ -1,0 +1,11 @@
+version: 1
+id: 4eba47c6-4c2d-4143-b754-caaec98c1098
+name: navigation-mobile
+slug: navigation-mobile
+protocol: http
+interceptRequests: true
+port: 18766
+scenarios:
+  - name: default
+    path: ./default.js
+    default: true

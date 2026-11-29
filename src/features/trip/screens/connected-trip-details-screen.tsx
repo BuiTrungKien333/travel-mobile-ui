@@ -7,6 +7,7 @@ import Animated, { useSharedValue } from "react-native-reanimated";
 import { ScreenSafeArea } from "@/components/common/screen-safe-area";
 import { AppText } from "@/components/ui/app-text";
 import { AppButton } from "@/components/ui/app-button";
+import { NavigationEntryButton } from "@/features/navigation/components/navigation-entry-button";
 import { useAppTheme } from "@/hooks/use-app-theme";
 import { useScreenInsets } from "@/hooks/use-screen-insets";
 import { useTripQuery } from "../api/trip-queries";
@@ -867,6 +868,13 @@ export function ConnectedTripDetailsScreen({
                       }}
                       actions={
                         <>
+                          {activeDate && (mode === "planning" || mode === "live") ? (
+                            <NavigationEntryButton
+                              tripId={tripId}
+                              date={activeDate}
+                              disabled={!ready || !scheduledEntries?.length || save.isPending || !!timelineDrag.draggedId}
+                            />
+                          ) : null}
                           {routeQuery.isError ? (
                             <TextAction
                               label={copy.retry}

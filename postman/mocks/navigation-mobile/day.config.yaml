@@ -1,0 +1,11 @@
+version: 1
+id: 11000000-0000-4000-8000-000000000003
+name: navigation-day
+slug: navigation-day
+protocol: http
+interceptRequests: true
+port: 18766
+scenarios:
+  - name: default
+    path: ./day.js
+    default: true

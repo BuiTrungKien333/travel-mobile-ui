@@ -346,9 +346,9 @@ export function JournalPhotoViewer({
                             key={attempt}
                             source={photo.photo}
                             accessible={false}
-                            contentFit={metadata ? "fill" : "contain"}
+                            contentFit="contain"
                             cachePolicy="memory-disk"
-                            allowDownscaling={false}
+                            allowDownscaling
                             transition={0}
                             style={[
                               StyleSheet.absoluteFill,

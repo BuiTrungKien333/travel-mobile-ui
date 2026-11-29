@@ -1,0 +1,16 @@
+purpose: Local Android S2 UI checks against S1-shaped responses without production credentials or vendor credits.
+source: Public S0 Hanoi driving fixture normalized to backend/docs/NAVIGATION_API.md in travel-system.
+runtime_status: BLOCKED
+runtime_blocker: Postman Private Cloud registry manifest could not be read; localhost contract run had connection refused.
+verified_artifacts:
+  - Recorded fixture passed the actual S2 Zod response schema.
+  - Handler passed node --check; no runtime success is claimed.
+intended_scope:
+  - Demo login/profile envelope and authenticated search/route HTTP shapes.
+  - One recorded driving route and a narrow coordinate boundary.
+  - Unknown speed/alerts and explicit motorcycle fixture unavailability.
+not_verified:
+  - Production JWT security; covered separately by S1 backend tests.
+  - Real road legality, global coverage, live traffic or billing account caps.
+  - Motorcycle routing; this mock must never reuse the car route for that mode.
+deployment: Local loopback only; never publish this demo authentication service.

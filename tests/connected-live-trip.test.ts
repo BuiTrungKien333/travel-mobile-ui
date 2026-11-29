@@ -256,6 +256,7 @@ function fixture(
     },
   };
   for (const [path, names] of Object.entries({
+    "@/features/navigation/components/navigation-entry-button": ["NavigationEntryButton"],
     "../components/trip-details-overview": ["TripDayTools"],
     "./connected-place-picker-screen": ["ConnectedPlacePickerScreen"],
     "../components/connected-stop-schedule-sheet": [
@@ -331,6 +332,11 @@ test("planning shares the daily toolbar and opens day editing without duplicate 
   const tools = nodes(rendered, "TripDayTools")[0];
   assert.equal(tools.props.compactLayout, true);
   assert.equal(tools.props.canEdit, true);
+  const navigation = nodes(tools.props.actions, "NavigationEntryButton")[0];
+  assert.ok(navigation);
+  assert.equal(navigation.props.tripId, f.trip.id);
+  assert.equal(navigation.props.date, date);
+  assert.equal(navigation.props.disabled, false);
   assert.equal(nodes(tree, "TripDetailsActions").length, 0);
   (tools.props.onEditDay as () => void)();
   assert.equal(nodes(f.render(), "ConnectedDayScheduleSheet").length, 1);
