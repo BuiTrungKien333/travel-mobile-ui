@@ -2,9 +2,21 @@ import type { NavigationVehicle } from "../types/navigation-contract.ts";
 import type { NavigationTarget } from "../services/foreground-navigation.ts";
 import { z } from "zod";
 import { navigationPointSchema } from "../types/navigation-contract.ts";
-export type NavigationEntry = { kind: "quick" } | { kind: "trip"; tripId: string; date: string };
-export function parseNavigationEntry(params: { tripId?: string | string[]; date?: string | string[] }): NavigationEntry | null {
-  if (params.tripId === undefined && params.date === undefined) return { kind: "quick" };
+export type NavigationEntry =
+  | { kind: "quick" }
+  | { kind: "trip"; tripId: string; date: string }
+  | { kind: "place"; tripId: string; placeId: string };
+export function parseNavigationEntry(params: {
+  tripId?: string | string[];
+  date?: string | string[];
+  placeId?: string | string[];
+}): NavigationEntry | null {
+  if (params.tripId === undefined && params.date === undefined && params.placeId === undefined) return { kind: "quick" };
+  if (params.placeId !== undefined) {
+    if (params.date !== undefined) return null;
+    const parsed = z.object({ tripId: z.guid(), placeId: z.guid() }).safeParse(params);
+    return parsed.success ? { kind: "place", tripId: parsed.data.tripId, placeId: parsed.data.placeId } : null;
+  }
   const parsed = z.object({ tripId: z.guid(), date: z.iso.date() }).safeParse(params);
   return parsed.success ? { kind: "trip", ...parsed.data } : null;
 }

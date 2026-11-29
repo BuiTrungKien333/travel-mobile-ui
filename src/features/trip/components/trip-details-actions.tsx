@@ -67,7 +67,6 @@ export function TripDetailsActions({
               variant="raised"
               size="small"
               style={{ paddingHorizontal: theme.spacing.sm }}
-              accessibilityHint={copy.expandMap}
               disabled={!canDirect || visitPending}
               onPress={onDirections}
               leadingIcon={

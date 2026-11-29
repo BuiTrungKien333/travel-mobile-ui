@@ -221,6 +221,19 @@ test("recap exposes retry, pagination and a loading state without rendering stal
   assert.equal(h.requests[0][0], 1);
 });
 
+test("recap returns to the last remaining page after deletion removes the current page", async () => {
+  const h = harness();
+  const more = nodes(h.render(), "Button").find((node) => node.props.children === "More");
+  assert.ok(more);
+  (more.props.onPress as () => void)();
+  h.query.data.totalPages = 1;
+  h.query.data.last = true;
+  h.render();
+  h.render();
+  await h.config.queryFn({ signal: new AbortController().signal });
+  assert.equal(h.requests[0][0], 0);
+});
+
 test("recap card uses API totals and a bundled cover fallback without inventing visited counts", () => {
   let failed = false;
   const tokens = tripModuleLoader()<typeof import("../src/theme/tokens.ts")>(

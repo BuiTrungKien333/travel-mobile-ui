@@ -4,6 +4,8 @@ import { tripModuleLoader } from "./helpers/load-trip-module.ts";
 import { navigationFixture } from "./helpers/navigation-fixture.ts";
 import type { NavigationView, NavigationTarget } from "../src/features/navigation/services/foreground-navigation.ts";
 import type { ItineraryResponse } from "../src/features/trip/api/itinerary-types.ts";
+import type { NavigationEntry } from "../src/features/navigation/utils/navigation-entry.ts";
+import type { NavigationPoint } from "../src/features/navigation/types/navigation-contract.ts";
 import * as tokens from "../src/theme/tokens.ts";
 import { lightColors } from "../src/theme/colors.ts";
 type Node = { type: unknown; props: Record<string, unknown> };
@@ -49,7 +51,7 @@ function harness() {
   });
   const { ConnectedNavigationScreen } = load<typeof import("../src/features/navigation/screens/navigation-screen.tsx")>("src/features/navigation/screens/navigation-screen.tsx");
   return { state, day, requests, counts: () => ({ starts, backs }), setForeground(value: boolean) { foreground = value; },
-    render() { effects = []; hook = 0; return nodes(ConnectedNavigationScreen({ entry: { kind: "trip", tripId: id, date: day.date }, day })); },
+    render(entry: NavigationEntry = { kind: "trip", tripId: id, date: day.date }, initialDestination?: NavigationPoint) { effects = []; hook = 0; return nodes(ConnectedNavigationScreen({ entry, day, initialDestination })); },
     flush() { for (const effect of effects) effect(); } };
 }
 
@@ -82,4 +84,22 @@ test("background and invalid days do not request GPS or routes", () => {
   h.setForeground(true); h.day.stops = []; const tree = h.render(); h.flush();
   assert.equal(h.requests.length, 0); assert.equal(tree.find(node => node.type === "Drive")?.props.canRetry, false);
   assert.equal(typeof tree.find(node => node.type === "Drive")?.props.entryError, "string");
+});
+
+test("place entry opens guidance to the selected destination and waits for map readiness before starting", () => {
+  const h = harness();
+  const entry: NavigationEntry = { kind: "place", tripId: "11000000-0000-4000-8000-000000000001", placeId: "11000000-0000-4000-8000-000000000002" };
+  const destination = { name: "Selected place", latitude: 16.002, longitude: 108 };
+  let tree = h.render(entry, destination);
+  assert.equal(tree.find(node => node.type === "Drive")?.props.directStart, true);
+  assert.equal(tree.find(node => node.type === "Drive")?.props.destinationName, destination.name);
+  h.flush(); h.flush();
+  assert.deepEqual(JSON.parse(JSON.stringify(h.requests)), [{ vehicle: "TWO_WHEELER", destinations: [destination] }]);
+  h.state.phase = "preview"; h.state.route = navigationFixture().data as NavigationView["route"];
+  tree = h.render(entry, destination); h.flush();
+  assert.equal(h.counts().starts, 0);
+  (tree.find(node => node.type === "Map")?.props.onReady as (value: boolean) => void)(true);
+  h.render(entry, destination); h.flush();
+  assert.equal(h.counts().starts, 1);
+  assert.equal(h.requests.length, 1);
 });

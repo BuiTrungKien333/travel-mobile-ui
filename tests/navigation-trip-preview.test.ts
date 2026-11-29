@@ -32,6 +32,11 @@ test("opening trip guidance shows the next stop and waits for GPS before drawing
   const empty = { phase: "idle", identity: null, route: null, fix: null, gps: "waiting", voice: "checking", error: null,
     instruction: null, remainingMeters: null, legIndex: 0, reroute: "idle", rerouteError: null, canRetryReroute: false,
     advancing: false, safety: { speedLimit: null, overspeed: false, events: [] } };
+  const selectedPlace = { name: "Selected place", latitude: 16.002, longitude: 108 };
+  const memberships = [
+    { placeId: id, visited: true, place: selectedPlace },
+    { placeId: second, visited: false, place: { name: "Another place", latitude: 16.004, longitude: 108 } },
+  ];
   const loadScreen = tripModuleLoader({
     "react/jsx-runtime": { jsx: element, jsxs: element },
     react: { useEffect() {}, useMemo: (fn: () => unknown) => fn(), useRef: (value: unknown) => ({ current: value }),
@@ -46,7 +51,7 @@ test("opening trip guidance shows the next stop and waits for GPS before drawing
     "@/features/auth/services/auth-session": { authSession: { getVersion: () => 1 } },
     "../navigation-config": { NAVIGATION_ENABLED: true },
     "@/features/trip/api/itinerary-hooks": { useTripItineraryQuery: () => ({ data: { days: [storedDay] } }) },
-    "@/features/trip/api/trip-hooks": { useTripPlacesQuery: () => ({ data: [{ placeId: id, visited: true }] }) },
+    "@/features/trip/api/trip-hooks": { useTripPlacesQuery: () => ({ data: memberships, isPending: false }) },
     "@/features/trip/api/trip-day-route": { useTripDayRoute: (options: { waypointKey: string; enabled: boolean }) => {
       routeOptions = options; return { data: { status: "READY", placeIds: [id, second], route } }; } },
     "../hooks/use-navigation": { useNavigationSession: () => ({ state: empty, runtime: { preview() { previews++; } }, identity: "owner:1", foreground: true }), useNavigationSearch: () => ({}) },
@@ -59,6 +64,14 @@ test("opening trip guidance shows the next stop and waits for GPS before drawing
   const { ConnectedNavigationScreen, NavigationScreen } = loadScreen<typeof import("../src/features/navigation/screens/navigation-screen.tsx")>("src/features/navigation/screens/navigation-screen.tsx");
   const selected = nodes(NavigationScreen({ entry: { kind: "trip", tripId: id, date: storedDay.date } }));
   assert.equal(selected.find(node => node.type === ConnectedNavigationScreen)?.props.nextStopIndex, 1, "skip the already visited first stop");
+  const placeScreen = nodes(NavigationScreen({ entry: { kind: "place", tripId: id, placeId: id } }));
+  assert.deepEqual(JSON.parse(JSON.stringify(placeScreen.find(node => node.type === ConnectedNavigationScreen)?.props.initialDestination)), selectedPlace);
+  const missingPlace = nodes(NavigationScreen({ entry: { kind: "place", tripId: id, placeId: "11000000-0000-4000-8000-000000000003" } }));
+  assert.equal(missingPlace.some(node => node.type === ConnectedNavigationScreen), false);
+  assert.ok(missingPlace.some(node => String(node.props.children).includes("tọa độ hợp lệ")));
+  memberships[0].place = { ...selectedPlace, latitude: 99 };
+  const invalidPlace = nodes(NavigationScreen({ entry: { kind: "place", tripId: id, placeId: id } }));
+  assert.equal(invalidPlace.some(node => node.type === ConnectedNavigationScreen), false);
   const tree = nodes(ConnectedNavigationScreen({ entry: { kind: "trip", tripId: id, date: storedDay.date }, day: storedDay }));
   const map = tree.find(node => node.type === "Map"); assert.ok(map);
   assert.equal(tree.find(node => node.type === "Drive")?.props.directStart, true);

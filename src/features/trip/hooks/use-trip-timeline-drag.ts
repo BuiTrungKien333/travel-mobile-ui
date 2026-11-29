@@ -24,7 +24,9 @@ export function useTripTimelineDrag({
   const target = useSharedValue(-1);
   const offset = useSharedValue(0);
   const openSwipe = useSharedValue<string | null>(null);
-  const [draggedId, setDraggedId] = useState<string | null>(null);
+  const [drag, setDrag] = useState<{ selectionKey: string; id: string } | null>(null);
+  if (drag && drag.selectionKey !== selectionKey) setDrag(null);
+  const draggedId = drag?.selectionKey === selectionKey ? drag.id : null;
   const sizes = useRef<Record<string, number>>({});
   const estimate = theme.layout.tripTimelineEstimatedRowHeight;
   useEffect(() => {
@@ -32,7 +34,6 @@ export function useTripTimelineDrag({
     active.set(null);
     openSwipe.set(null);
     offset.set(0);
-    setDraggedId(null);
   }, [selectionKey, active, openSwipe, offset]);
   useEffect(() => {
     slots.set(
@@ -46,7 +47,7 @@ export function useTripTimelineDrag({
   function reset() {
     active.set(null);
     offset.set(0);
-    setDraggedId(null);
+    setDrag(null);
     onDragEnd?.();
   }
   function finish(id: string, to: number) {
@@ -71,7 +72,7 @@ export function useTripTimelineDrag({
     draggedId,
     begin: (id: string) => {
       onDragStart?.();
-      setDraggedId(id);
+      setDrag({ selectionKey, id });
     },
     reset,
     finish,

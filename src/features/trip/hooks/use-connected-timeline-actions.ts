@@ -26,7 +26,7 @@ export function useConnectedTimelineActions({
   stops,
   editable,
   mutation,
-  saving,
+  saving: savingRef,
 }: {
   selectionKey: string;
   date?: string;
@@ -48,6 +48,12 @@ export function useConnectedTimelineActions({
   const [pending, setPending] = useState<Operation | null>(null);
   const [failed, setFailed] = useState<Operation | null>(null);
   const [undo, setUndo] = useState<Snapshot | null>(null);
+  const [feedbackSelection, setFeedbackSelection] = useState(selectionKey);
+  if (feedbackSelection !== selectionKey) {
+    setFeedbackSelection(selectionKey);
+    setUndo(null);
+    setFailed(null);
+  }
   const dragSnapshot = useRef<Snapshot | null>(null);
   const currentSelection = useRef(selectionKey);
   const blocked =
@@ -56,8 +62,6 @@ export function useConnectedTimelineActions({
 
   useEffect(() => {
     currentSelection.current = selectionKey;
-    setUndo(null);
-    setFailed(null);
     dragSnapshot.current = null;
   }, [selectionKey]);
 
@@ -81,12 +85,12 @@ export function useConnectedTimelineActions({
   async function commit(operation: Operation) {
     if (
       !editable ||
-      saving.current ||
+      savingRef.current ||
       blocked ||
       operation.key !== currentSelection.current
     )
       return;
-    saving.current = true;
+    savingRef.current = true;
     mutation.reset();
     setPending(operation);
     setFailed(null);
@@ -111,7 +115,7 @@ export function useConnectedTimelineActions({
       setFailed(operation);
     } finally {
       setPending(null);
-      saving.current = false;
+      savingRef.current = false;
     }
   }
 

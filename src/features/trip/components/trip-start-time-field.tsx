@@ -1,4 +1,4 @@
-import DateTimePicker from "@expo/ui/community/datetime-picker";
+import NativeDateTimePicker from "@expo/ui/community/datetime-picker";
 import { useState } from "react";
 import { Keyboard, Platform, Pressable, View } from "react-native";
 import { AppButton } from "@/components/ui/app-button";
@@ -85,7 +85,7 @@ export function TripStartTimeField({
       </Pressable>
       {open ? (
         <>
-          <DateTimePicker
+          <NativeDateTimePicker
             mode="time"
             value={draft}
             display={Platform.OS === "ios" ? "spinner" : "default"}

@@ -93,12 +93,12 @@ export function JournalPhotoViewer({
     null,
   );
   const failed = photoStates[memory.id] === "failed";
+  const controlsVisible = controls || failed;
   const loading = !photoStates[memory.id];
-  const [showSpinner, setShowSpinner] = useState(false);
   const [attempt, setAttempt] = useState(0);
-  useEffect(() => {
-    if (failed) setControls(true);
-  }, [failed]);
+  const loadingKey = `${memory.id}:${attempt}`;
+  const [spinnerKey, setSpinnerKey] = useState<string | null>(null);
+  const showSpinner = loading && spinnerKey === loadingKey;
   const active = useRef(true);
   const actionInFlight = useRef(false);
   const removeAfterClose = useRef(false);
@@ -118,16 +118,13 @@ export function JournalPhotoViewer({
     return () => clearTimeout(timer);
   }, [notice, theme.motion.photoViewerNoticeDuration]);
   useEffect(() => {
-    if (!loading) {
-      setShowSpinner(false);
-      return;
-    }
+    if (!loading) return;
     const timer = setTimeout(
-      () => setShowSpinner(true),
+      () => setSpinnerKey(loadingKey),
       theme.motion.enterDuration,
     );
     return () => clearTimeout(timer);
-  }, [loading, theme.motion.enterDuration]);
+  }, [loading, loadingKey, theme.motion.enterDuration]);
 
   function toggleControls() {
     setControls((value) => !value);
@@ -135,6 +132,7 @@ export function JournalPhotoViewer({
   function changePage(next: number) {
     const photo = getSelection(memories[next].id);
     if (photo) setSelections((old) => ({ ...old, [photo.id]: photo }));
+    if (photoStates[memories[next].id] === "failed") setControls(true);
     setIndex(next);
     onActiveChange(memories[next].id);
     setNotice(null);
@@ -147,7 +145,7 @@ export function JournalPhotoViewer({
     pageCount: memories.length,
     onPageChange: changePage,
     blocked: confirming || showInfo || busy !== null,
-    controlsVisible: controls,
+    controlsVisible,
     onToggleControls: toggleControls,
     onDismiss: () => {
       onClose();
@@ -380,6 +378,7 @@ export function JournalPhotoViewer({
                               );
                             }}
                             onError={() => {
+                              if (photo.id === memory.id) setControls(true);
                               setPhotoStates((old) => ({
                                 ...old,
                                 [photo.id]: "failed",
@@ -471,7 +470,7 @@ export function JournalPhotoViewer({
           ) : null}
           <PhotoViewerToolbar
             memory={memory}
-            visible={controls && !confirming && !showInfo}
+            visible={controlsVisible && !confirming && !showInfo}
             animatedStyle={motion.controlsStyle}
             busy={busy}
             photoReady={!!info?.uri && !failed}

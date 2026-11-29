@@ -117,7 +117,7 @@ export function ConnectedTripStopDetailsScreen({
             getSampleImage(`${stop.placeId ?? stop.id}:photo:${index}`),
           )
         : [],
-    [stop?.placeId, stop?.id],
+    [stop],
   );
   const ready = !!read && !!places.data && !!itinerary.data;
   const loadError = query.isError || places.isError || itinerary.isError;
@@ -393,13 +393,18 @@ export function ConnectedTripStopDetailsScreen({
               <AppButton
                 size="small"
                 variant="raised"
-                disabled={!place.location}
+                disabled={!place.location || !stop.placeId}
                 style={[
                   styles.action,
                   { flexGrow: 60, paddingHorizontal: theme.spacing.sm },
                 ]}
-                accessibilityHint={copy.expandMap}
-                onPress={() => setExpandRequest((value) => value + 1)}
+                onPress={() => {
+                  if (!place.location || !stop.placeId) return;
+                  router.push({
+                    pathname: "/navigation",
+                    params: { tripId: trip.id, placeId: stop.placeId },
+                  });
+                }}
                 leadingIcon={
                   <AppIcon
                     name="navigation"

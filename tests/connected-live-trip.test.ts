@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { Trip, TripStop } from "../src/features/home/types/home-types.ts";
+import type { DaySettings } from "../src/features/trip/api/itinerary-types.ts";
 import { tripModuleLoader } from "./helpers/load-trip-module.ts";
 
 type Node = { type: unknown; props: Record<string, unknown> };
@@ -71,6 +72,7 @@ function fixture(
     days: [
       {
         date,
+        settings: undefined as DaySettings | undefined,
         stops: scheduledStops.map((s, sequence) => ({
           id: s.itineraryItemId,
           placeId: s.placeId,
@@ -85,6 +87,8 @@ function fixture(
   const slots: unknown[] = [];
   let cursor = 0;
   const writes: unknown[] = [];
+  const navigationRequests: unknown[] = [];
+  const optimizationRequests: unknown[] = [];
   let shows = 0;
   let ready = true;
   let routeReady = false;
@@ -102,7 +106,8 @@ function fixture(
     get data() {
       return proposal;
     },
-    mutateAsync: async () => {
+    mutateAsync: async (request: unknown) => {
+      optimizationRequests.push(request);
       proposal = {
         order: [a.placeId, c.placeId, d.placeId, b.placeId],
         originalOrder: scheduledStops.map((stop) => stop.placeId),
@@ -153,7 +158,12 @@ function fixture(
       useSharedValue: () => ({ get: () => 0, set() {} }),
     },
     "expo-router": {
-      router: { canGoBack: () => true, back() {}, push() {}, replace() {} },
+      router: {
+        canGoBack: () => true,
+        back() {},
+        push: (request: unknown) => navigationRequests.push(request),
+        replace() {},
+      },
     },
     "@/hooks/use-app-theme": { useAppTheme: () => ({ ...tokens, colors: {} }) },
     "@/hooks/use-screen-insets": {
@@ -307,7 +317,10 @@ function fixture(
     render,
     rows,
     writes,
+    navigationRequests,
+    optimizationRequests,
     trip,
+    itinerary,
     a,
     b,
     c,
@@ -409,6 +422,55 @@ test("live detail can optimize B/D from C without a full historical route and ap
   assert.equal(nodes(f.render(), "TripOptimizationSheet").length, 0);
 });
 
+test("a planning day with two unvisited stops can request optimization without a cached route", async () => {
+  const f = fixture(false, false, false, true);
+  f.a.visited = false;
+  const tools = nodes(f.rows().rendered, "TripDayTools")[0];
+  assert.equal(tools.props.showOptimize, true);
+  (tools.props.onSheetChange as (sheet: { kind: string }) => void)({ kind: "optimize" });
+  await flush();
+  assert.deepEqual(JSON.parse(JSON.stringify(f.optimizationRequests)), [
+    { date, mode: "DRIVE" },
+  ]);
+});
+
+test("optimization stays disabled when an unvisited stop is missing coordinates", () => {
+  const f = fixture(false, false, false, true);
+  f.a.visited = false;
+  f.b.location = undefined;
+  f.routeIsReady();
+  assert.equal(nodes(f.rows().rendered, "TripDayTools")[0].props.showOptimize, false);
+});
+
+test("three unvisited stops expose optimization before the day route has loaded", () => {
+  const f = fixture(false, false, false, true);
+  f.a.visited = false;
+  f.trip.days[0].stops.push(f.pool);
+  f.itinerary.days[0].stops.push({
+    ...f.itinerary.days[0].stops[1],
+    id: f.pool.itineraryItemId,
+    placeId: f.pool.placeId,
+    sequence: 2,
+  });
+  assert.equal(nodes(f.rows().rendered, "TripDayTools")[0].props.showOptimize, true);
+});
+
+test("optimization counts both origin and return waypoints against the provider limit", () => {
+  const f = fixture(false, false, false, true);
+  f.a.visited = false;
+  const day = f.trip.days[0];
+  day.stops = Array.from({ length: 11 }, (_, index) => ({ ...f.b, id: `stop-${index}` }));
+  f.itinerary.days[0].settings = {
+    origin: { name: "Hotel", address: null, latitude: 11.94, longitude: 108.44 },
+    departureTime: "08:00",
+    returnToStart: false,
+    travelMode: "DRIVE",
+  };
+  assert.equal(nodes(f.rows().rendered, "TripDayTools")[0].props.showOptimize, true);
+  f.itinerary.days[0].settings.returnToStart = true;
+  assert.equal(nodes(f.rows().rendered, "TripDayTools")[0].props.showOptimize, false);
+});
+
 test("a legacy day with only its first arrival is completed once when route data becomes ready", async () => {
   const f = fixture(true);
   f.render();
@@ -437,10 +499,11 @@ test("a legacy day with only its first arrival is completed once when route data
   assert.equal(f.writes.length, 1);
 });
 
-test("live detail reuses the map/date/timeline layout, highlights the next stop and persists Place UUID on check", async () => {
+test("live detail opens daily GPS navigation from the footer and persists Place UUID on check", async () => {
   const f = fixture();
   const { tree, rendered } = f.rows();
   assert.equal(nodes(tree, "TripPlanningMap").length, 1);
+  assert.equal(nodes(tree, "FlatList")[0].props.removeClippedSubviews, false);
   const map = nodes(tree, "TripDayMap")[0];
   assert.equal(map.props.focusedId, f.b.id);
   const row = nodes(rendered, "TripStopRow").find(
@@ -455,8 +518,11 @@ test("live detail reuses the map/date/timeline layout, highlights the next stop 
   );
   const actions = nodes(f.render(), "TripDetailsActions")[0];
   (actions.props.onDirections as () => void)();
-  assert.equal(f.shows, 1);
-  assert.equal(nodes(f.render(), "TripPlanningMap")[0].props.expandRequest, 1);
+  assert.deepEqual(JSON.parse(JSON.stringify(f.navigationRequests)), [
+    { pathname: "/navigation", params: { tripId: f.trip.id, date } },
+  ]);
+  assert.equal(f.shows, 0);
+  assert.equal(nodes(f.render(), "TripPlanningMap")[0].props.expandRequest, 0);
   assert.equal(nodes(rendered, "NextStopCard").length, 0);
 });
 
@@ -500,9 +566,20 @@ test("live actions cannot mutate or navigate an incomplete itinerary", () => {
   const actions = nodes(tree, "TripDetailsActions")[0];
   assert.equal(actions.props.nextStop, undefined);
   assert.equal(actions.props.canDirect, false);
+  (actions.props.onDirections as () => void)();
+  assert.equal(f.navigationRequests.length, 0);
   assert.ok(
     nodes(rendered, "TripStopRow").every(
       (row) => row.props.onVisited === undefined,
     ),
   );
+});
+
+test("live directions stay disabled when the next stop has no coordinates", () => {
+  const f = fixture();
+  f.b.location = undefined;
+  const actions = nodes(f.render(), "TripDetailsActions")[0];
+  assert.equal(actions.props.canDirect, false);
+  (actions.props.onDirections as () => void)();
+  assert.equal(f.navigationRequests.length, 0);
 });

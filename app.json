@@ -1,23 +1,22 @@
 {
   "expo": {
-    "name": "travel-mobile-ui",
+    "name": "WeGo",
     "slug": "travel-mobile-ui",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/images/app/wego-icon.png",
     "scheme": "travelplannermobileui",
     "userInterfaceStyle": "light",
     "ios": {
-      "icon": "./assets/expo.icon",
+      "icon": "./assets/images/app/wego-icon.png",
       "bundleIdentifier": "com.travel.mobile"
     },
     "android": {
       "package": "com.travel.mobile",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "backgroundColor": "#FFFFFF",
+        "foregroundImage": "./assets/images/app/wego-foreground.png",
+        "monochromeImage": "./assets/images/app/wego-monochrome.png"
       },
       "predictiveBackGestureEnabled": false
     },
@@ -67,6 +66,13 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "b06f1f6f-8925-4608-8448-456529f75c48"
+      }
+    },
+    "owner": "daisuki0951"
   }
 }

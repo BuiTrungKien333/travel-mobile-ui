@@ -132,6 +132,8 @@ export function TripMapboxView({
     <View style={{ flex: 1 }}>
       <MapView
         style={{ flex: 1 }}
+        // Composite with the resizing/scrolling header instead of a separate Android surface.
+        surfaceView={false}
         styleURL={TRIP_MAP_STYLE}
         rotateEnabled={false}
         pitchEnabled={false}
@@ -225,7 +227,10 @@ export function TripMapboxView({
           style={{
             position: "absolute",
             right: theme.spacing.sm,
-            bottom: theme.spacing.sm,
+            bottom:
+              theme.spacing.sm +
+              theme.layout.compactTouchTarget +
+              theme.spacing.xs,
           }}
         >
           <DetailIconButton

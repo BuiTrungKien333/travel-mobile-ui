@@ -108,6 +108,7 @@ function harness(mode: "LIVE" | "RECAP" = "LIVE") {
   const state: unknown[] = [];
   const saves: { date: string; request: SaveItineraryDayRequest }[] = [];
   const visits: unknown[] = [];
+  const navigationRequests: unknown[] = [];
   let backs = 0;
   let nextSaveError: unknown;
   const save = {
@@ -196,6 +197,7 @@ function harness(mode: "LIVE" | "RECAP" = "LIVE") {
           backs++;
         },
         replace: () => {},
+        push: (request: unknown) => navigationRequests.push(request),
       },
     },
     "@/hooks/use-app-theme": { useAppTheme: () => ({ ...tokens, colors: {} }) },
@@ -244,6 +246,7 @@ function harness(mode: "LIVE" | "RECAP" = "LIVE") {
     save,
     saves,
     visits,
+    navigationRequests,
     schedule,
     failNextSave: (error: unknown) => {
       nextSaveError = error;
@@ -274,6 +277,19 @@ test("a timeline entry opens the stored place and edits only its own visit with 
   assert.equal(request.stops[0].note, "New note");
   assert.equal(request.stops[1].arrivalTime, h.date + "T11:00:00");
   assert.equal(request.stops[1].note, "Keep this");
+});
+
+test("the place-details Directions button opens GPS navigation to that exact saved place", () => {
+  const h = harness();
+  const buttons = h.render().filter(node => node.type === "AppButton");
+  assert.equal(buttons[0].props.disabled, false);
+  buttons[0].props.onPress();
+  assert.deepEqual(JSON.parse(JSON.stringify(h.navigationRequests)), [
+    { pathname: "/navigation", params: { tripId: h.read.trip.id, placeId: h.ids.place } },
+  ]);
+  assert.equal(h.find("PlaceDetailsContent").expandMapRequest, 0);
+  assert.equal(h.visits.length, 0);
+  assert.equal(h.saves.length, 0);
 });
 
 test("visit actions address the Place UUID and removing requires confirmation before saving", async () => {

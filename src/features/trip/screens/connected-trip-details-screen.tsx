@@ -49,8 +49,7 @@ import { TripDayMap } from "../components/trip-day-map";
 import { TripDetailsActions } from "../components/trip-details-actions";
 import { ConnectedTripRecap } from "../components/connected-trip-recap";
 import { TripRecapCard } from "../components/trip-recap-card";
-import { TripTimelineTail } from "../components/trip-timeline-states";
-import { TripStartNode } from "../components/trip-timeline-states";
+import { TripTimelineTail, TripStartNode } from "../components/trip-timeline-states";
 import { ConnectedDayScheduleSheet } from "../components/connected-day-schedule-sheet";
 import { TripOptimizationSheet } from "../components/trip-optimization-preview";
 import { usePlanningMapCollapse } from "../hooks/use-planning-map-collapse";
@@ -93,6 +92,7 @@ type Row =
 
 type DayStops = SaveItineraryDayRequest["stops"];
 const NO_STOPS: TripStop[] = [];
+const MAX_OPTIMIZATION_WAYPOINTS = 12;
 
 function back() {
   if (router.canGoBack()) router.back();
@@ -147,7 +147,7 @@ export function ConnectedTripDetailsScreen({
   const [selectorHeight, setSelectorHeight] = useState<number>(
     theme.layout.touchTarget,
   );
-  const [mapExpansion, setMapExpansion] = useState(expandMap ? 1 : 0);
+  const mapExpansion = expandMap ? 1 : 0;
   const [focus, setFocus] = useState<{ date: string; id: string }>();
   const [modeOpen, setModeOpen] = useState(false);
   const visit = useUpdateTripPlaceMutation(tripId ?? "");
@@ -474,10 +474,17 @@ export function ConnectedTripDetailsScreen({
       ? pendingStops.length > 0 &&
         remainingCoordinates &&
         returnOriginReady &&
-        pendingStops.length + 1 + (storedSettings?.returnToStart ? 1 : 0) <= 12
-      : !!route &&
-        rows.length >= 4 &&
-        rows.length + (storedSettings?.origin ? 1 : 0) <= 12);
+        pendingStops.length + 1 + (storedSettings?.returnToStart ? 1 : 0) <=
+          MAX_OPTIMIZATION_WAYPOINTS
+      : rows.length >= 2 &&
+        rows.every((stop) => !!stop.location) &&
+        (!storedSettings?.origin ||
+          (storedSettings.origin.latitude != null &&
+            storedSettings.origin.longitude != null)) &&
+        rows.length +
+          (storedSettings?.origin ? 1 : 0) +
+          (storedSettings?.returnToStart ? 1 : 0) <=
+          MAX_OPTIMIZATION_WAYPOINTS);
   const selectedPin = focus?.date === activeDate ? focus?.id : nextStop;
   const total = route
     ? `${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(route.distanceMeters / 1000)} km · ${Math.round(route.durationSeconds / 60)} ${detailCopy.minutes}`
@@ -521,10 +528,12 @@ export function ConnectedTripDetailsScreen({
   };
   const showJournal = () => setJournalDate(activeDate ?? defaultDate);
   const openDirections = () => {
-    if (!next || !activeDate || !pins.some((p) => p.id === next.id)) return;
-    setFocus({ date: activeDate, id: next.id });
-    mapScroll.show();
-    setMapExpansion((value) => value + 1);
+    if (!ready || !next || !activeDate || !pins.some((p) => p.id === next.id))
+      return;
+    router.push({
+      pathname: "/navigation",
+      params: { tripId: trip.id, date: activeDate },
+    });
   };
   const markVisited = async (stop = next, value = true) => {
     if (
@@ -591,6 +600,10 @@ export function ConnectedTripDetailsScreen({
     if (ordered && ids.length === stops.length)
       void persistDay(edit.date, ordered, visitedPlaceIds);
   };
+  const handleApplyOptimization = (order: string[]) => {
+    if (editor?.kind === "optimize" && optimize.data)
+      persistOrder(editor, order, optimize.data.visitedOrder);
+  };
   const listRows: Row[] = [
     { kind: "days", key: "days" },
     { kind: "summary", key: "summary" },
@@ -633,7 +646,8 @@ export function ConnectedTripDetailsScreen({
           onScrollToIndexFailed={onScrollToIndexFailed}
           stickyHeaderIndices={[1]}
           scrollEnabled={!timelineDrag.draggedId}
-          removeClippedSubviews={timelineDrag.draggedId ? false : undefined}
+          // Keep the native map attached while the header moves or changes height.
+          removeClippedSubviews={false}
           CellRendererComponentStyle={({ item }) => ({
             zIndex:
               item.kind === "days"
@@ -1289,9 +1303,7 @@ export function ConnectedTripDetailsScreen({
                       savedMinutes: before.minutes - after.minutes,
                     },
                   }}
-                  onApply={(order) =>
-                    persistOrder(editor, order, proposal.visitedOrder)
-                  }
+                  onApply={handleApplyOptimization}
                 />
               );
             }

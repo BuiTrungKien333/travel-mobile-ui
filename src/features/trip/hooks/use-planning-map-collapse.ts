@@ -25,6 +25,11 @@ export function usePlanningMapCollapse<T>({
 }) {
   const theme = useAppTheme();
   const [hidden, setHidden] = useState(false);
+  const [selection, setSelection] = useState({ enabled, selectionKey });
+  if (selection.enabled !== enabled || selection.selectionKey !== selectionKey) {
+    setSelection({ enabled, selectionKey });
+    setHidden(false);
+  }
   const collapsed = useSharedValue(false);
   const reduceMotion = useReducedMotion();
   const hideDistance = theme.layout.tripPlanningMapAutoHideDistance;
@@ -37,7 +42,6 @@ export function usePlanningMapCollapse<T>({
   const previousTime = useSharedValue(0);
   useEffect(() => {
     collapsed.set(false);
-    setHidden(false);
     target.set(-1);
     previousOffset.set(0);
     previousTime.set(0);

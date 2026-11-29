@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { Keyboard, useWindowDimensions } from "react-native";
 import { Gesture } from "react-native-gesture-handler";
 import {
@@ -23,7 +23,6 @@ export function usePickerSheetMotion(
   const reduceMotion = useReducedMotion();
   const closing = useSharedValue(false);
   const translateY = useSharedValue<number>(theme.layout.sheetEntryOffset);
-  const commit = useRef<(() => void) | undefined>(undefined);
   const enterDuration = theme.motion.tabTransitionDuration;
   const exitDuration = theme.motion.sheetDismissDuration;
   const dismissDistance = theme.layout.sheetDismissDistance;
@@ -41,25 +40,23 @@ export function usePickerSheetMotion(
     return () => cancelAnimation(translateY);
   }, [enterDuration, translateY]);
 
-  function finishClose() {
+  function finishClose(afterClose?: () => void) {
     Keyboard.dismiss();
-    const apply = commit.current;
-    commit.current = undefined;
-    apply?.();
+    afterClose?.();
     onClose();
   }
   function close(afterClose?: () => void) {
     if (dismissDisabled) return;
     if (closing.get()) return;
     closing.set(true);
-    commit.current = afterClose;
     Keyboard.dismiss();
+    const finish = () => finishClose(afterClose);
     translateY.set(
       withTiming(
         height,
         { duration: exitDuration, reduceMotion: ReduceMotion.System },
         (finished) => {
-          if (finished) scheduleOnRN(finishClose);
+          if (finished) scheduleOnRN(finish);
         },
       ),
     );

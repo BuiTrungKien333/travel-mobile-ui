@@ -8,6 +8,16 @@ test("AUTH-01/FLOW-01 entry validates trip params instead of silently becoming q
   assert.equal(parseNavigationEntry({ tripId: ["11000000-0000-4000-8000-000000000001"], date: "2026-11-23" }), null);
   assert.equal(parseNavigationEntry({ date: "2026-11-23" }), null);
 });
+
+test("place guidance accepts only a complete trip/place pair and never falls back to quick navigation", () => {
+  const tripId = "11000000-0000-4000-8000-000000000001";
+  const placeId = "11000000-0000-4000-8000-000000000002";
+  assert.deepEqual(parseNavigationEntry({ tripId, placeId }), { kind: "place", tripId, placeId });
+  assert.equal(parseNavigationEntry({ placeId }), null);
+  assert.equal(parseNavigationEntry({ tripId, placeId: "invalid" }), null);
+  assert.equal(parseNavigationEntry({ tripId, placeId: [placeId] }), null);
+  assert.equal(parseNavigationEntry({ tripId, placeId, date: "2026-11-29" }), null);
+});
 test("FLOW-01 trip request keeps saved order including repeated place IDs", () => {
   const id = "11000000-0000-4000-8000-000000000001";
   const entry = { kind: "trip" as const, tripId: id, date: "2026-11-23" };

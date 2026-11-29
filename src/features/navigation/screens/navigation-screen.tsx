@@ -19,7 +19,7 @@ import { NAVIGATION_ENABLED } from "../navigation-config";
 import { navigationCopy as copy, navigationError } from "../i18n/navigation-copy";
 import { useNavigationSearch, useNavigationSession } from "../hooks/use-navigation";
 import { buildTripTarget, type NavigationEntry } from "../utils/navigation-entry";
-import type { NavigationPoint } from "../types/navigation-contract";
+import { navigationPointSchema, type NavigationPoint } from "../types/navigation-contract";
 import { NavigationMap } from "../components/navigation-map";
 import { NavigationGuidance } from "../components/navigation-guidance";
 import { NavigationDriveView } from "../components/navigation-drive-view";
@@ -27,22 +27,27 @@ import { NavigationOfflineCard } from "../components/navigation-offline-card";
 import { navigationOffline } from "../services/native-navigation-offline";
 import { navigationIdentity } from "../services/native-navigation-ports";
 import type { OfflinePackage } from "../services/navigation-offline";
+import type { NavigationTarget } from "../services/foreground-navigation";
 
 export function NavigationScreen({ entry }: { entry: NavigationEntry | null }) {
   const authenticated = useAuthStore(state => state.status === "authenticated");
   const profile = useProfile();
   const theme = useAppTheme();
-  const tripId = authenticated && NAVIGATION_ENABLED && entry?.kind === "trip" ? entry.tripId : undefined;
-  const itinerary = useTripItineraryQuery(tripId);
+  const tripId = authenticated && NAVIGATION_ENABLED && entry && entry.kind !== "quick" ? entry.tripId : undefined;
+  const itinerary = useTripItineraryQuery(entry?.kind === "trip" ? tripId : undefined);
   const places = useTripPlacesQuery(tripId);
+  const selectedPlace = entry?.kind === "place" ? places.data?.find(place => place.placeId === entry.placeId)?.place : undefined;
+  const selectedPoint = selectedPlace ? navigationPointSchema.safeParse({ name: selectedPlace.name, latitude: selectedPlace.latitude, longitude: selectedPlace.longitude }) : undefined;
+  const initialDestination = selectedPoint?.success ? selectedPoint.data : undefined;
   const day = entry?.kind === "trip" ? itinerary.data?.days.find(item => item.date === entry.date) : undefined;
   const notice = !authenticated ? copy.login : !entry ? copy.itineraryUnavailable : Platform.OS !== "android" ? copy.androidOnly : !NAVIGATION_ENABLED ? copy.unavailable : null;
   const unvisitedIndex = day?.stops.findIndex(stop => !places.data?.some(place => place.placeId === stop.placeId && place.visited)) ?? -1;
   const nextStopIndex = unvisitedIndex < 0 && day?.settings?.returnToStart ? day.stops.length : unvisitedIndex;
-  if (!notice && entry && profile.data?.id && (entry.kind === "quick" || day && places.data))
-    return <ConnectedNavigationScreen key={`${profile.data.id}:${authSession.getVersion()}:${JSON.stringify(day ?? null)}:${nextStopIndex}`} entry={entry} day={day} nextStopIndex={nextStopIndex} />;
+  if (!notice && entry && profile.data?.id && (entry.kind === "quick" || entry.kind === "trip" && day && places.data || entry.kind === "place" && initialDestination))
+    return <ConnectedNavigationScreen key={`${profile.data.id}:${authSession.getVersion()}:${JSON.stringify(entry)}:${JSON.stringify(day ?? null)}:${nextStopIndex}`} entry={entry} day={day} nextStopIndex={nextStopIndex} initialDestination={initialDestination} />;
+  const pending = entry?.kind === "trip" ? itinerary.isPending || places.isPending : entry?.kind === "place" && places.isPending;
   const waiting = !profile.data?.id ? (profile.isError ? copy.profileError : copy.profileLoading)
-    : itinerary.isPending || places.isPending ? copy.itineraryLoading : copy.itineraryUnavailable;
+    : pending ? copy.itineraryLoading : entry?.kind === "place" ? copy.destinationUnavailable : copy.itineraryUnavailable;
   return <ScreenSafeArea style={{ flex: 1, backgroundColor: theme.colors.background }}>
     <View style={{ padding: theme.spacing.lg, gap: theme.spacing.lg }}>
       <AppText variant="heading">{copy.title}</AppText><AppText accessibilityRole="alert">{notice ?? waiting}</AppText>
@@ -55,12 +60,12 @@ export function NavigationScreen({ entry }: { entry: NavigationEntry | null }) {
   </ScreenSafeArea>;
 }
 
-export function ConnectedNavigationScreen({ entry, day, nextStopIndex = 0 }: { entry: NavigationEntry; day?: ItineraryResponse["days"][number]; nextStopIndex?: number }) {
+export function ConnectedNavigationScreen({ entry, day, nextStopIndex = 0, initialDestination }: { entry: NavigationEntry; day?: ItineraryResponse["days"][number]; nextStopIndex?: number; initialDestination?: NavigationPoint }) {
   const theme = useAppTheme();
   const { height } = useWindowDimensions();
   const { runtime, state, identity, foreground } = useNavigationSession();
   const [query, setQuery] = useState("");
-  const [destination, setDestination] = useState<NavigationPoint | null>(null);
+  const [destination, setDestination] = useState<NavigationPoint | null>(initialDestination ?? null);
   const vehicle = "TWO_WHEELER";
   const leaving = useRef(false);
   const [mapReady, setMapReady] = useState(false);
@@ -77,13 +82,15 @@ export function ConnectedNavigationScreen({ entry, day, nextStopIndex = 0 }: { e
   const [mapInsets, setMapInsets] = useState({ top: 0, bottom: 0 });
   const offline = useSyncExternalStore(navigationOffline.subscribe, navigationOffline.getSnapshot, navigationOffline.getSnapshot);
   const [cached, setCached] = useState<{ key: string; value: OfflinePackage | null } | null>(null);
-  const tripTarget = useMemo(() => entry.kind === "trip" && day ? buildTripTarget(entry, day, vehicle, nextStopIndex) : null, [entry, day, vehicle, nextStopIndex]);
+  const directStart = entry.kind !== "quick";
+  const entryTarget = useMemo<NavigationTarget | null>(() => entry.kind === "trip" && day ? buildTripTarget(entry, day, vehicle, nextStopIndex)
+    : entry.kind === "place" && initialDestination ? { vehicle, destinations: [initialDestination] } : null, [entry, day, vehicle, nextStopIndex, initialDestination]);
   useEffect(() => {
-    if (entry.kind !== "trip" || !foreground || !tripTarget || leaving.current) return;
+    if (!directStart || !foreground || !entryTarget || leaving.current) return;
     const current = runtime.getSnapshot();
-    if (current.phase === "idle") void runtime.preview(tripTarget);
+    if (current.phase === "idle") void runtime.preview(entryTarget);
     else if (current.phase === "preview" && mapReady) void runtime.start();
-  }, [entry.kind, foreground, tripTarget, mapReady, runtime, state.phase]);
+  }, [directStart, foreground, entryTarget, mapReady, runtime, state.phase]);
   const nextStop = day?.stops[nextStopIndex] ?? (nextStopIndex === day?.stops.length && day?.settings?.returnToStart ? day.settings.origin : null);
   const previewStops = useMemo(() => {
     const points: NavigationPoint[] = [];
@@ -92,28 +99,28 @@ export function ConnectedNavigationScreen({ entry, day, nextStopIndex = 0 }: { e
       points.push({ name: stop.name, latitude: stop.latitude, longitude: stop.longitude });
     return points;
   }, [nextStop]);
-  const cacheKey = `${identity}:${vehicle}:${entry.kind}:${JSON.stringify(tripTarget)}`;
+  const cacheKey = `${identity}:${vehicle}:${entry.kind}:${JSON.stringify(entryTarget)}`;
   const saved = cached?.key === cacheKey && foreground ? cached.value : null;
   useEffect(() => {
     let active = true;
     if (!foreground) return;
-    void navigationOffline.read(vehicle, tripTarget ?? undefined).then(value => {
-      if (active) setCached({ key: cacheKey, value: value && (entry.kind === "quick" ? !value.target.trip : !!value.target.trip) ? value : null });
+    void navigationOffline.read(vehicle, entryTarget ?? undefined).then(value => {
+      if (active) setCached({ key: cacheKey, value: value && (entry.kind === "trip" ? !!value.target.trip : !value.target.trip) ? value : null });
     });
     return () => { active = false; navigationOffline.cancel(); };
-  }, [vehicle, identity, entry.kind, tripTarget, foreground, cacheKey]);
+  }, [vehicle, identity, entry.kind, entryTarget, foreground, cacheKey]);
   const saveOffline = async (withMap: boolean) => {
     const snapshot = runtime.offlineSnapshot(); if (!snapshot) return;
     await navigationOffline.save(snapshot.route, snapshot.target, withMap);
     if (identity === navigationIdentity() && ["ready", "partial"].includes(navigationOffline.getSnapshot().phase))
-      setCached({ key: cacheKey, value: await navigationOffline.read(vehicle, tripTarget ?? undefined) });
+      setCached({ key: cacheKey, value: await navigationOffline.read(vehicle, entryTarget ?? undefined) });
   };
   const busy = state.phase === "locating" || state.phase === "loading";
   const navigating = state.phase === "navigating" || state.phase === "arrived" || state.phase === "paused";
   const search = useNavigationSearch(query, identity, foreground && entry.kind === "quick" && !navigating && !busy && !destination);
   const select = (point: NavigationPoint) => { runtime.stop(); setDestination(point); setQuery(""); };
   const preview = () => {
-    if (tripTarget) void runtime.preview(tripTarget);
+    if (entryTarget) void runtime.preview(entryTarget);
     else if (entry.kind === "quick" && destination) void runtime.preview({ vehicle, destinations: [destination] });
   };
   const openSettings = async () => {
@@ -125,8 +132,8 @@ export function ConnectedNavigationScreen({ entry, day, nextStopIndex = 0 }: { e
   };
   const guidanceProps = { state, mapReady, voiceEnabled, vibrationEnabled,
     onVibrationToggle: () => { const enabled = !vibrationEnabled; setVibrationEnabled(enabled); runtime.setVibrationEnabled(enabled); },
-    onStart: () => { if (entry.kind === "trip") preview(); else void runtime.start(); },
-    onStop: () => { if (entry.kind === "trip") leaving.current = true; runtime.stop(); if (entry.kind === "trip") router.back(); },
+    onStart: () => { if (directStart) preview(); else void runtime.start(); },
+    onStop: () => { if (directStart) leaving.current = true; runtime.stop(); if (directStart) router.back(); },
     onNext: () => void runtime.next(),
     onRetryReroute: () => void runtime.retryReroute(),
     onVoiceToggle: () => { const enabled = !voiceEnabled; setVoiceEnabled(enabled); runtime.setVoiceEnabled(enabled); } };
@@ -159,11 +166,11 @@ export function ConnectedNavigationScreen({ entry, day, nextStopIndex = 0 }: { e
     {settingsError ? <AppText accessibilityRole="alert">{copy.settingsFailed}</AppText> : null}
     {offlineCard}
   </AppBottomSheet> : null;
-  if (state.route || entry.kind === "trip") return <>
+  if (state.route || directStart) return <>
     <NavigationDriveView {...guidanceProps} onDetails={() => setSheet("details")}
-      directStart={entry.kind === "trip"} destinationName={nextStop?.name ?? undefined}
-      entryError={entry.kind === "trip" && !tripTarget ? day?.stops.length && nextStopIndex < 0 ? copy.dayComplete : copy.itineraryUnavailable : undefined}
-      canRetry={foreground && (entry.kind !== "trip" || !!tripTarget)}
+      directStart={directStart} destinationName={entry.kind === "place" ? initialDestination?.name ?? undefined : nextStop?.name ?? undefined}
+      entryError={directStart && !entryTarget ? entry.kind === "trip" && day?.stops.length && nextStopIndex < 0 ? copy.dayComplete : entry.kind === "place" ? copy.destinationUnavailable : copy.itineraryUnavailable : undefined}
+      canRetry={foreground && (!directStart || !!entryTarget)}
       heading={heading} detached={detached} onNorth={() => orient(0)}
       onRecenter={recenter} onOverview={showOverview} onOrientation={() => setSheet("orientation")}
       onTopHeight={top => setMapInsets(value => value.top === top ? value : { ...value, top })}
@@ -223,7 +230,7 @@ export function ConnectedNavigationScreen({ entry, day, nextStopIndex = 0 }: { e
           onReady={setMapReady} onSelect={!navigating && !busy ? select : undefined} />
       </View>
       {locationError}
-      {!navigating ? <AppButton loading={busy} disabled={!foreground || !(tripTarget || destination)} onPress={preview}>
+      {!navigating ? <AppButton loading={busy} disabled={!foreground || !(entryTarget || destination)} onPress={preview}>
         {busy ? state.phase === "locating" ? copy.locating : copy.loading : state.error ? copy.retry : copy.preview}
       </AppButton> : null}
     </ScrollView>
