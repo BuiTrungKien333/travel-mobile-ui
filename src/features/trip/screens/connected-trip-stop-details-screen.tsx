@@ -7,6 +7,7 @@ import { GlassBackdrop } from "@/components/common/glass-backdrop";
 import { AppButton } from "@/components/ui/app-button";
 import { AppIcon } from "@/components/ui/app-icon";
 import { AppText } from "@/components/ui/app-text";
+import { NAVIGATION_ENABLED } from "@/features/navigation/navigation-config";
 import { useAppTheme } from "@/hooks/use-app-theme";
 import { useScreenInsets } from "@/hooks/use-screen-insets";
 import { useOngoingCopy } from "@/features/home/i18n/ongoing-copy";
@@ -416,7 +417,19 @@ export function ConnectedTripStopDetailsScreen({
                   { flexGrow: 60, paddingHorizontal: theme.spacing.sm },
                 ]}
                 accessibilityHint={ongoing.directionsHint}
-                onPress={() => void directions.open(place, trip.destination)}
+                onPress={() => {
+                  if (
+                    Platform.OS === "android" && NAVIGATION_ENABLED &&
+                    place.location && stop.placeId
+                  ) {
+                    router.push({
+                      pathname: "/navigation",
+                      params: { tripId: trip.id, placeId: stop.placeId },
+                    });
+                    return;
+                  }
+                  void directions.open(place, trip.destination);
+                }}
                 leadingIcon={
                   <AppIcon
                     name="navigation"

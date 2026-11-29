@@ -180,6 +180,7 @@ function harness(mode: "LIVE" | "RECAP" = "LIVE") {
         return state[index];
       },
     },
+    "@/features/navigation/navigation-config": { NAVIGATION_ENABLED: false },
     "react-native": {
       View: "View",
       KeyboardAvoidingView: "KeyboardAvoidingView",
