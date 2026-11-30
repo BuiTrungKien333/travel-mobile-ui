@@ -29,6 +29,7 @@ export const navigationCopy = {
   uncertain: "Chưa xác định chắc vị trí trên tuyến. Hãy kiểm tra đường đi trên bản đồ.", paused: "Đã tạm dừng. Cần vị trí GPS mới để tiếp tục.",
   arrived: "Đã đến điểm dừng", waitingNext: "Bấm đi tiếp khi bạn sẵn sàng. Lịch trình và trạng thái đã ghé thăm được giữ nguyên.",
   itineraryLoading: "Đang tải lịch trình đã lưu…", itineraryUnavailable: "Không thể dùng ngày lịch trình này để chỉ đường.",
+  unsupportedTravelMode: "Hãy mở bản đồ ngoài từ lịch trình để chỉ đường đi bộ hoặc xe đạp.",
   destinationUnavailable: "Địa điểm không còn trong chuyến đi hoặc chưa có tọa độ hợp lệ để chỉ đường.",
   dayComplete: "Bạn đã ghé hết các điểm trong ngày này.",
   recenter: "Về giữa", overview: "Hiển thị toàn tuyến", compassNorth: "La bàn, hướng Bắc",

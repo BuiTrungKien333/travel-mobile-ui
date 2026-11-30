@@ -38,9 +38,11 @@ export const planningApi = {
 
     return parsed.data.data;
   },
-  async apply(tripId: string, draftId: string) {
+  async apply(tripId: string, draftId: string, replaceExisting: boolean) {
     const response = await apiClient.post<unknown>(
       `${path(tripId)}/${encodeURIComponent(draftId)}/apply`,
+      undefined,
+      { params: { replaceExisting } },
     );
     const parsed = itineraryEnvelopeSchema.safeParse(response.data);
     if (!parsed.success) throw new ApiError("INVALID_RESPONSE");

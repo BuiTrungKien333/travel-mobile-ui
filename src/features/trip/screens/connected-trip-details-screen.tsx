@@ -587,7 +587,7 @@ export function ConnectedTripDetailsScreen({
   const showJournal = () => setJournalDate(activeDate ?? defaultDate);
   const openDirections = () => {
     if (!next) return;
-    if (Platform.OS === "android" && NAVIGATION_ENABLED && ready && activeDate) {
+    if (Platform.OS === "android" && NAVIGATION_ENABLED && routeMode === "DRIVE" && ready && activeDate) {
       router.push({
         pathname: "/navigation",
         params: { tripId: trip.id, date: activeDate },
@@ -853,10 +853,7 @@ export function ConnectedTripDetailsScreen({
                         padding: theme.spacing.lg,
                       }}
                     >
-                      {supportsAiPlanning(read.trip) &&
-                      itinerary.data?.days.every(
-                        (day) => day.stops.length === 0,
-                      ) ? (
+                      {supportsAiPlanning(read.trip) ? (
                         <AppButton
                           variant="soft"
                           onPress={() =>
@@ -987,7 +984,7 @@ export function ConnectedTripDetailsScreen({
                           }}
                           actions={
                             <>
-                              {activeDate && (mode === "planning" || mode === "live") ? (
+                              {activeDate && routeMode === "DRIVE" && (mode === "planning" || mode === "live") ? (
                                 <NavigationEntryButton
                                   tripId={trip.id}
                                   date={activeDate}

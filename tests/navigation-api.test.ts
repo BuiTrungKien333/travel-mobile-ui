@@ -21,6 +21,18 @@ function harness() {
 }
 const request = () => ({ origin: { latitude: 16, longitude: 108 }, vehicle: "DRIVE" as const, destinations: [{ latitude: 16.002, longitude: 108 }] });
 
+test("quick search uses the shared place endpoint and omits non-routable results", async () => {
+  const h = harness();
+  const valid = { providerPlaceId: "place-1", name: "Hà Nội", address: null, latitude: 21, longitude: 105, category: null };
+  h.setReply(async () => ({ success: true, data: [valid, { ...valid, latitude: null, longitude: null }] }));
+  const controller = new AbortController();
+  const results = await h.navigationApi.search(" Hà Nội ", controller.signal);
+  assert.equal(h.calls[0].url, "/api/v1/places/search");
+  assert.equal(h.calls[0].options.signal, controller.signal);
+  assert.equal(results.length, 1);
+  assert.equal(results[0].providerPlaceId, valid.providerPlaceId);
+});
+
 test("saved day response retains the initial origin and return legs around the saved visits", async () => {
   const h = harness(), fixture = navigationFixture(), id = "11000000-0000-4000-8000-000000000002";
   const hotel = { name: "Khách sạn", latitude: 16.002, longitude: 108 };

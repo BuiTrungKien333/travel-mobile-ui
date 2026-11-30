@@ -290,7 +290,7 @@ function ReorderRow({
                 ? theme.layout.sampleStopNumberSize
                 : theme.layout.compactIconButtonSurfaceSize,
               borderRadius: theme.radius.full,
-              backgroundColor: theme.colors.surfaceTint,
+              backgroundColor: compact ? theme.colors.surfaceVariant : theme.colors.surfaceTint,
               borderWidth: compact ? 0 : StyleSheet.hairlineWidth,
               borderColor: theme.colors.softActionBorder,
               alignItems: "center",
@@ -304,7 +304,7 @@ function ReorderRow({
                 color={theme.colors.success}
               />
             ) : (
-              <AppText variant="label" tone="primary">
+              <AppText variant="label" tone={compact ? "default" : "primary"}>
                 {number}
               </AppText>
             )}

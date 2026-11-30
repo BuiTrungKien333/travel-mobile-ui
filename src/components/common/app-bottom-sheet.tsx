@@ -226,7 +226,7 @@ export function AppBottomSheet({
                   paddingHorizontal: theme.spacing.lg,
                   paddingTop: theme.spacing.md,
                   borderTopWidth: StyleSheet.hairlineWidth,
-                  borderTopColor: theme.colors.softActionBorder,
+                  borderTopColor: backdrop === false ? theme.colors.border : theme.colors.softActionBorder,
                 }}
               >
                 {footer}

@@ -346,6 +346,7 @@ function CreateTripForm({ onClose }: Omit<CreateTripModalProps, "visible">) {
         <View
           style={[
             styles.header,
+            Platform.OS === "web" && styles.webContent,
             {
               paddingTop: insets.top + theme.spacing.sm,
               paddingBottom: theme.spacing.sm,
@@ -383,6 +384,7 @@ function CreateTripForm({ onClose }: Omit<CreateTripModalProps, "visible">) {
           showsVerticalScrollIndicator={false}
           contentContainerStyle={[
             styles.scrollContent,
+            Platform.OS === "web" && styles.webContent,
             {
               paddingHorizontal: theme.spacing.lg,
               paddingTop: theme.spacing.md,
@@ -484,6 +486,7 @@ function CreateTripForm({ onClose }: Omit<CreateTripModalProps, "visible">) {
         <View
           style={[
             styles.bottomBar,
+            Platform.OS === "web" && styles.webContent,
             {
               backgroundColor: theme.colors.surface,
               borderTopColor: theme.colors.border,

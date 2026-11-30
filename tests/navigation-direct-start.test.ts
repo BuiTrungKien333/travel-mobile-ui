@@ -55,14 +55,25 @@ function harness() {
     flush() { for (const effect of effects) effect(); } };
 }
 
-test("trip entry immediately opens guidance, routes once by motorcycle and automatically starts only after map readiness", () => {
+test("trip entry immediately opens driving guidance and starts only after map readiness", () => {
   const h = harness(); let tree = h.render();
   assert.equal(tree.find(node => node.type === "Drive")?.props.directStart, true);
-  h.flush(); h.flush(); assert.equal(h.requests.length, 1); assert.equal(h.requests[0].vehicle, "TWO_WHEELER");
+  h.flush(); h.flush(); assert.equal(h.requests.length, 1); assert.equal(h.requests[0].vehicle, "DRIVE");
   h.state.phase = "preview"; h.state.route = navigationFixture().data as NavigationView["route"];
   tree = h.render(); h.flush(); assert.equal(h.counts().starts, 0);
   (tree.find(node => node.type === "Map")?.props.onReady as (value: boolean) => void)(true);
   h.render(); h.flush(); h.flush(); assert.equal(h.counts().starts, 1); assert.equal(h.requests.length, 1);
+});
+
+test("walking and cycling deep links do not request a driving route", () => {
+  for (const travelMode of ["WALK", "BICYCLE"] as const) {
+    const h = harness();
+    h.day.settings = { travelMode, returnToStart: false, origin: null, departureTime: null };
+    const tree = h.render();
+    h.flush();
+    assert.equal(h.requests.length, 0);
+    assert.match(String(tree.find(node => node.type === "Drive")?.props.entryError), /bản đồ ngoài/);
+  }
 });
 
 test("provider or GPS failure stays visible without an automatic retry loop; manual retry obtains a fresh route", () => {

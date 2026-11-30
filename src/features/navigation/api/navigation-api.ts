@@ -2,10 +2,12 @@ import { ApiError } from "@/services/api/api-error";
 import { apiClient } from "@/services/api/client";
 import { authSession } from "@/features/auth/services/auth-session";
 import { useAuthStore } from "@/store/use-auth-store";
+import { mapsApi } from "@/features/trip/api/maps-api";
+import type { PlaceSearchResult } from "@/features/trip/api/maps-types";
 import { NAVIGATION_ENABLED } from "../navigation-config";
-import { navigationEnvelopeSchema, navigationRequestSchema, navigationSearchSchema } from "../types/navigation-contract";
+import { navigationEnvelopeSchema, navigationPointSchema, navigationRequestSchema } from "../types/navigation-contract";
 import { distanceMeters } from "../utils/navigation-location";
-import type { NavigationRequest, NavigationRoute, NavigationPlace } from "../types/navigation-contract";
+import type { NavigationRequest, NavigationRoute } from "../types/navigation-contract";
 function begin(signal?: AbortSignal) {
   if (useAuthStore.getState().status !== "authenticated" || !authSession.getAccessToken()) throw new ApiError("AUTH_001", 401);
   if (!NAVIGATION_ENABLED) throw new ApiError("NAV_001", 503);
@@ -52,14 +54,12 @@ export const navigationApi = {
         || distanceMeters(leg.geometry[leg.geometry.length - 1], route.waypoints[index + 1]) > 250)) throw invalid();
     return route;
   },
-  async search(query: string, signal?: AbortSignal): Promise<NavigationPlace[]> {
+  async search(query: string, signal?: AbortSignal): Promise<PlaceSearchResult[]> {
     const version = begin(signal);
     const text = query.trim();
     if (text.length < 2 || text.length > 200 || /[\u0000-\u001f\u007f]/.test(text)) throw invalid();
-    const response = await apiClient.get<unknown>("/api/v1/navigation/places", { params: { query: text }, signal });
+    const places = await mapsApi.searchPlaces(text, undefined, undefined, signal);
     current(version, signal);
-    const parsed = navigationSearchSchema.safeParse(response.data);
-    if (!parsed.success) throw invalid();
-    return parsed.data.data;
+    return places.filter(place => navigationPointSchema.safeParse(place).success).slice(0, 15);
   },
 };

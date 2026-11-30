@@ -66,7 +66,8 @@ export function ConnectedNavigationScreen({ entry, day, nextStopIndex = 0, initi
   const { runtime, state, identity, foreground } = useNavigationSession();
   const [query, setQuery] = useState("");
   const [destination, setDestination] = useState<NavigationPoint | null>(initialDestination ?? null);
-  const vehicle = "TWO_WHEELER";
+  const dayMode = day?.settings?.travelMode ?? "DRIVE";
+  const vehicle = entry.kind === "trip" ? "DRIVE" : "TWO_WHEELER";
   const leaving = useRef(false);
   const [mapReady, setMapReady] = useState(false);
   const [voiceEnabled, setVoiceEnabled] = useState(true);
@@ -83,8 +84,10 @@ export function ConnectedNavigationScreen({ entry, day, nextStopIndex = 0, initi
   const offline = useSyncExternalStore(navigationOffline.subscribe, navigationOffline.getSnapshot, navigationOffline.getSnapshot);
   const [cached, setCached] = useState<{ key: string; value: OfflinePackage | null } | null>(null);
   const directStart = entry.kind !== "quick";
-  const entryTarget = useMemo<NavigationTarget | null>(() => entry.kind === "trip" && day ? buildTripTarget(entry, day, vehicle, nextStopIndex)
-    : entry.kind === "place" && initialDestination ? { vehicle, destinations: [initialDestination] } : null, [entry, day, vehicle, nextStopIndex, initialDestination]);
+  const entryTarget = useMemo<NavigationTarget | null>(() => entry.kind === "trip" && day && dayMode === "DRIVE"
+    ? buildTripTarget(entry, day, vehicle, nextStopIndex)
+    : entry.kind === "place" && initialDestination ? { vehicle, destinations: [initialDestination] } : null,
+  [entry, day, dayMode, vehicle, nextStopIndex, initialDestination]);
   useEffect(() => {
     if (!directStart || !foreground || !entryTarget || leaving.current) return;
     const current = runtime.getSnapshot();
@@ -103,12 +106,12 @@ export function ConnectedNavigationScreen({ entry, day, nextStopIndex = 0, initi
   const saved = cached?.key === cacheKey && foreground ? cached.value : null;
   useEffect(() => {
     let active = true;
-    if (!foreground) return;
+    if (!foreground || (directStart && !entryTarget)) return;
     void navigationOffline.read(vehicle, entryTarget ?? undefined).then(value => {
       if (active) setCached({ key: cacheKey, value: value && (entry.kind === "trip" ? !!value.target.trip : !value.target.trip) ? value : null });
     });
     return () => { active = false; navigationOffline.cancel(); };
-  }, [vehicle, identity, entry.kind, entryTarget, foreground, cacheKey]);
+  }, [vehicle, identity, entry.kind, entryTarget, foreground, cacheKey, directStart]);
   const saveOffline = async (withMap: boolean) => {
     const snapshot = runtime.offlineSnapshot(); if (!snapshot) return;
     await navigationOffline.save(snapshot.route, snapshot.target, withMap);
@@ -169,7 +172,7 @@ export function ConnectedNavigationScreen({ entry, day, nextStopIndex = 0, initi
   if (state.route || directStart) return <>
     <NavigationDriveView {...guidanceProps} onDetails={() => setSheet("details")}
       directStart={directStart} destinationName={entry.kind === "place" ? initialDestination?.name ?? undefined : nextStop?.name ?? undefined}
-      entryError={directStart && !entryTarget ? entry.kind === "trip" && day?.stops.length && nextStopIndex < 0 ? copy.dayComplete : entry.kind === "place" ? copy.destinationUnavailable : copy.itineraryUnavailable : undefined}
+      entryError={directStart && !entryTarget ? entry.kind === "trip" && dayMode !== "DRIVE" ? copy.unsupportedTravelMode : entry.kind === "trip" && day?.stops.length && nextStopIndex < 0 ? copy.dayComplete : entry.kind === "place" ? copy.destinationUnavailable : copy.itineraryUnavailable : undefined}
       canRetry={foreground && (!directStart || !!entryTarget)}
       heading={heading} detached={detached} onNorth={() => orient(0)}
       onRecenter={recenter} onOverview={showOverview} onOrientation={() => setSheet("orientation")}

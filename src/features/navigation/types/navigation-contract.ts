@@ -57,10 +57,6 @@ export const navigationRequestSchema = z.object({
     includeDayOrigin: z.boolean().optional(), expectedPlaceIds: z.array(z.guid()).min(1).max(24) })
     .refine(value => value.nextStopIndex <= value.expectedPlaceIds.length && (!value.includeDayOrigin || value.nextStopIndex === 0), "Invalid day progress").optional(),
 }).refine(value => (value.destinations === undefined) !== (value.trip === undefined), "Choose quick or trip mode");
-export const navigationSearchSchema = z.object({ success: z.literal(true), data: z.array(z.object({
-  providerPlaceId: z.string().max(1000).nullable(), name: z.string().min(1).max(200), address: z.string().max(1000).nullable(),
-  latitude: z.number().min(7).max(24).nullable(), longitude: z.number().min(102).max(114).nullable(), category: z.string().nullable(),
-}).refine(value => (value.latitude === null) === (value.longitude === null))).max(15) });
 function close(total: number, sum: number, count: number, relativeTolerance = 0) { return Math.abs(total - sum) <= Math.max(1, count, total * relativeTolerance); }
 export type NavigationVehicle = z.infer<typeof navigationVehicleSchema>;
 export type NavigationPoint = z.infer<typeof navigationPointSchema>;
@@ -68,4 +64,3 @@ export type NavigationRoute = z.infer<typeof navigationRouteSchema>;
 export type NavigationLeg = NavigationRoute["legs"][number];
 export type NavigationManeuver = NonNullable<NavigationLeg["steps"][number]["maneuver"]>;
 export type NavigationRequest = z.infer<typeof navigationRequestSchema>;
-export type NavigationPlace = z.infer<typeof navigationSearchSchema>["data"][number];
