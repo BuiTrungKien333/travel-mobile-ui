@@ -31,11 +31,11 @@ Trong `.env.local` của mobile (giữ các giá trị khác bạn đang dùng):
 
 ```dotenv
 EXPO_PUBLIC_UI_PREVIEW=false
-EXPO_PUBLIC_API_URL=http://localhost:8080
+EXPO_PUBLIC_API_URL=http://localhost:18081
 ```
 
-- Web: localhost là máy đang chạy backend; origin web localhost:8081 đã có trong cấu hình CORS dev mặc định.
-- Android Emulator: dùng `http://10.0.2.2:8080`.
+- Web: localhost là máy đang chạy backend; origin web localhost:8082 đã có trong cấu hình CORS dev mặc định.
+- Android Emulator: dùng `http://10.0.2.2:18081`.
 - Điện thoại thật: dùng IP LAN của máy chạy backend, cùng mạng và mở cổng cần thiết. localhost trên điện thoại không phải máy tính.
 - Production dùng HTTPS. Không đưa secret/JWT vào EXPO_PUBLIC_*.
 - Restart Metro khi đổi env. Không sửa `.env.local` người dùng tự động trong lần triển khai này.

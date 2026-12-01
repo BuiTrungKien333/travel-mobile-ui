@@ -28,7 +28,7 @@ import { useAppTheme } from "@/hooks/use-app-theme";
 import { spacing, typography, layout } from "@/theme/tokens";
 
 const webInputReset: TextStyle = Platform.select({
-  web: { outlineWidth: 0 },
+  web: { outlineWidth: 0, outlineStyle: "solid" },
   default: {},
 });
 

@@ -129,8 +129,7 @@ test("optimization sheet locks visited rows and cannot apply a dragged order cro
     "@/components/ui/app-button": { AppButton: "Button" },
     "@/components/ui/app-text": { AppText: "Text" },
     "@/components/ui/app-icon": { AppIcon: "Icon" },
-    "@/components/common/glass-backdrop": { GlassBackdrop: "Glass" },
-    "./trip-details-sheet": { TripDetailsSheet: "Sheet" },
+    "@/components/common/app-bottom-sheet": { AppBottomSheet: "Sheet" },
     "./trip-reorder": { TripReorderList: "ReorderList" },
     "../data/trip-details-preview": {
       suggestedDayOrder: () => null,

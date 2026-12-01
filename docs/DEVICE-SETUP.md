@@ -20,10 +20,10 @@ Giá trị trống không được thay bằng ID/key giả. Cấu hình vẫn �
 
 ## 2. Backend và URL API
 
-Khởi động PostgreSQL/backend theo cấu hình của repo `travel-system`. Kiểm tra health bằng `http://localhost:18080/api/v1/health/database` trên máy chạy backend.
+Khởi động backend từ repo `travel-system` bằng `.\scripts\Start-Dev.ps1`. Kiểm tra `http://localhost:18081/actuator/health` trên máy chạy backend.
 
-- Web hoặc iOS simulator cùng máy: `http://localhost:18080`.
-- Android emulator: resolver tự đổi `localhost` thành `10.0.2.2`.
+- Web hoặc iOS simulator cùng máy gọi API tại `http://localhost:18081`. `npm run web` mở giao diện tại `http://localhost:8082`.
+- Android emulator gọi `http://10.0.2.2:18081`. Resolver tự đổi hostname khi URL trong `.env` dùng `localhost`.
 - Điện thoại cùng Wi-Fi: resolver lấy IP LAN của máy chạy Metro khi `.env` dùng `localhost`. Port backend phải truy cập được từ điện thoại.
 - Backend ở máy khác hoặc Metro dùng tunnel: đặt IP LAN/HTTPS của backend trực tiếp.
 - Release hiện yêu cầu URL HTTPS; dùng development build khi thử HTTP local.
@@ -37,7 +37,7 @@ Sau khi thay plugin, key native, package hoặc bundle ID cần dựng/cài lạ
 npx.cmd expo run:android
 
 # Các lần chạy tiếp theo với development build đã cài.
-npx.cmd expo start --dev-client
+npm run start -- --dev-client
 ```
 
 Google native Sign-In cần development build. iOS local cần macOS/Xcode; xem hướng dẫn EAS hiện có trong [google-auth.md](google-auth.md) nếu cần build từ Windows.

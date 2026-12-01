@@ -11,6 +11,12 @@ export const createTripStyles = StyleSheet.create({
     flex: 1,
   },
 
+  webContent: {
+    width: "100%",
+    maxWidth: layout.contentMaxWidth,
+    alignSelf: "center",
+  },
+
   header: {
     flexDirection: "row",
     alignItems: "center",

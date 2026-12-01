@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
-import { GlassBackdrop } from "@/components/common/glass-backdrop";
+import { AppBottomSheet } from "@/components/common/app-bottom-sheet";
 import { AppIcon } from "@/components/ui/app-icon";
 import { AppButton } from "@/components/ui/app-button";
 import { AppText } from "@/components/ui/app-text";
@@ -13,7 +13,6 @@ import {
   useTripTimelineDrag,
   type TripTimelineDrag,
 } from "../hooks/use-trip-timeline-drag";
-import { TripDetailsSheet } from "./trip-details-sheet";
 import { TripReorderList } from "./trip-reorder";
 import { useItineraryCopy } from "../i18n/itinerary-copy";
 
@@ -81,15 +80,17 @@ export function TripOptimizationSheet({
     day.stops.some((stop, index) => stop.id !== order[index]);
 
   return (
-    <TripDetailsSheet
+    <AppBottomSheet
       title={copy.optimizeTitle}
+      closeLabel={copy.close}
+      backdrop={false}
       onClose={onClose}
       dismissDisabled={busy}
       heightRatio={theme.layout.tripOptimizationSheetHeightRatio}
       scrollEnabled={!dragging}
       footer={
         <AppButton
-          variant="gradient"
+          variant="primary"
           loading={busy}
           disabled={!changed || !prefixValid || dragging || !!onReload}
           onPress={() => {
@@ -121,7 +122,7 @@ export function TripOptimizationSheet({
           </>
         }
       />
-    </TripDetailsSheet>
+    </AppBottomSheet>
   );
 }
 
@@ -197,18 +198,16 @@ function TripOptimizationPreview({
             gap: theme.spacing.md,
             padding: theme.spacing.md,
             borderWidth: StyleSheet.hairlineWidth,
-            borderColor: theme.colors.softActionBorder,
+            borderColor: theme.colors.border,
             borderRadius: theme.radius.md,
-            backgroundColor: theme.colors.surfaceTint,
-            overflow: "hidden",
+            backgroundColor: theme.colors.surfaceVariant,
           },
         ]}
       >
-        <GlassBackdrop borderRadius={theme.radius.md} />
         <AppIcon
           name="pin"
           size={theme.layout.iconMedium}
-          color={theme.colors.primaryText}
+          color={theme.colors.textSecondary}
         />
         <View style={{ flex: 1, minWidth: 0, gap: theme.spacing.xs }}>
           {comparison ? (
@@ -223,7 +222,6 @@ function TripOptimizationPreview({
                 {format.format(comparison.before.km)} km →{" "}
                 <AppText
                   variant="label"
-                  tone="primary"
                   style={distanceTextStyle}
                 >
                   {format.format(comparison.after.km)} km
@@ -244,7 +242,6 @@ function TripOptimizationPreview({
         <View key={section.title} style={{ gap: theme.spacing.sm }}>
           <AppText
             variant="label"
-            tone={section.suggested ? "primary" : "default"}
           >
             {section.title}
           </AppText>
@@ -257,7 +254,7 @@ function TripOptimizationPreview({
                 style={{
                   borderRadius: theme.radius.md,
                   borderWidth: StyleSheet.hairlineWidth,
-                  borderColor: theme.colors.softActionBorder,
+                  borderColor: theme.colors.border,
                   paddingHorizontal: theme.spacing.md,
                 }}
               >
@@ -278,12 +275,8 @@ function TripOptimizationPreview({
               style={{
                 borderRadius: theme.radius.md,
                 borderWidth: StyleSheet.hairlineWidth,
-                borderColor: section.suggested
-                  ? theme.colors.softActionBorder
-                  : theme.colors.border,
-                backgroundColor: section.suggested
-                  ? theme.colors.glassFallback
-                  : theme.colors.surface,
+                borderColor: theme.colors.border,
+                backgroundColor: theme.colors.surface,
                 paddingHorizontal: theme.spacing.md,
               }}
             >
@@ -314,9 +307,7 @@ function TripOptimizationPreview({
                         alignItems: "center",
                         justifyContent: "center",
                         borderRadius: theme.radius.full,
-                        backgroundColor: section.suggested
-                          ? theme.colors.surfaceTint
-                          : theme.colors.glassInset,
+                        backgroundColor: theme.colors.surfaceVariant,
                       }}
                     >
                       {stop.visited ? (
@@ -328,7 +319,7 @@ function TripOptimizationPreview({
                       ) : (
                         <AppText
                           variant="caption"
-                          tone={section.suggested ? "primary" : "muted"}
+                          tone="muted"
                         >
                           {index + 1}
                         </AppText>

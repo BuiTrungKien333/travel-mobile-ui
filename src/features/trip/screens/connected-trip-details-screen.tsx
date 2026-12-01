@@ -6,7 +6,9 @@ import type {
 } from "../types/schedule-editor";
 import { router } from "expo-router";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ActivityIndicator, Modal, View } from "react-native";
+import { ActivityIndicator, Modal, Platform, View } from "react-native";
+import { NavigationEntryButton } from "@/features/navigation/components/navigation-entry-button";
+import { NAVIGATION_ENABLED } from "@/features/navigation/navigation-config";
 import { TextAction } from "@/features/home/components/home-primitives";
 import { TripDayTools } from "../components/trip-details-overview";
 import Animated, { useSharedValue } from "react-native-reanimated";
@@ -585,6 +587,13 @@ export function ConnectedTripDetailsScreen({
   const showJournal = () => setJournalDate(activeDate ?? defaultDate);
   const openDirections = () => {
     if (!next) return;
+    if (Platform.OS === "android" && NAVIGATION_ENABLED && routeMode === "DRIVE" && ready && activeDate) {
+      router.push({
+        pathname: "/navigation",
+        params: { tripId: trip.id, date: activeDate },
+      });
+      return;
+    }
     void directions.open(
       next,
       trip.destination,
@@ -844,10 +853,7 @@ export function ConnectedTripDetailsScreen({
                         padding: theme.spacing.lg,
                       }}
                     >
-                      {supportsAiPlanning(read.trip) &&
-                      itinerary.data?.days.every(
-                        (day) => day.stops.length === 0,
-                      ) ? (
+                      {supportsAiPlanning(read.trip) ? (
                         <AppButton
                           variant="soft"
                           onPress={() =>
@@ -978,6 +984,16 @@ export function ConnectedTripDetailsScreen({
                           }}
                           actions={
                             <>
+                              {activeDate && routeMode === "DRIVE" && (mode === "planning" || mode === "live") ? (
+                                <NavigationEntryButton
+                                  tripId={trip.id}
+                                  date={activeDate}
+                                  disabled={
+                                    !ready || !scheduledEntries?.length ||
+                                    save.isPending || !!timelineDrag.draggedId
+                                  }
+                                />
+                              ) : null}
                               {routeQuery.isError ? (
                                 <TextAction
                                   label={copy.retry}

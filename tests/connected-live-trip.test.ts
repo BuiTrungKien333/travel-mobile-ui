@@ -154,7 +154,10 @@ function fixture(
           ? type(props)
           : { type, props },
     },
+    "@/features/navigation/navigation-config": { NAVIGATION_ENABLED: false },
+    "@/features/navigation/components/navigation-entry-button": { NavigationEntryButton: "NavigationEntryButton" },
     "react-native": {
+      Platform: { OS: "android" },
       View: "View",
       Modal: "Modal",
       Linking: {

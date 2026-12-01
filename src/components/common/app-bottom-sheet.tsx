@@ -1,4 +1,3 @@
-import { SheetHeader } from "./sheet-header";
 import type { ReactNode } from "react";
 import {
   KeyboardAvoidingView,
@@ -16,15 +15,16 @@ import {
 } from "react-native-gesture-handler";
 import Animated from "react-native-reanimated";
 import { GlassBackdrop } from "@/components/common/glass-backdrop";
-
+import { AppIcon } from "@/components/ui/app-icon";
+import { AppText } from "@/components/ui/app-text";
 import { useAppTheme } from "@/hooks/use-app-theme";
 import { useScreenInsets } from "@/hooks/use-screen-insets";
-import { useSheetMotion } from "@/hooks/use-sheet-motion";
+import { usePickerSheetMotion } from "@/hooks/use-picker-sheet-motion";
 
 export function AppBottomSheet({
-  closeLabel,
-  decoration,
   title,
+  closeLabel,
+  backdrop,
   children,
   onClose,
   onShow,
@@ -37,9 +37,9 @@ export function AppBottomSheet({
   contentGap,
   dismissDisabled = false,
 }: {
-  closeLabel: string;
-  decoration?: ReactNode;
   title: string;
+  closeLabel: string;
+  backdrop?: ReactNode;
   children: ReactNode;
   onClose: () => void;
   onShow?: () => void;
@@ -58,7 +58,7 @@ export function AppBottomSheet({
   const weather = variant === "weather";
   const safeTop = insets.top + (topSpacing ?? theme.spacing.lg);
   const { sheetMotion, backdropMotion, dragGesture, close, reduceMotion } =
-    useSheetMotion(onClose, dismissDisabled);
+    usePickerSheetMotion(onClose, dismissDisabled);
   const handle = (
     <View
       aria-hidden
@@ -72,7 +72,6 @@ export function AppBottomSheet({
       }}
     />
   );
-
   return (
     <Modal
       transparent
@@ -146,17 +145,15 @@ export function AppBottomSheet({
               },
             ]}
           >
-            {weather ? (
-              decoration
-            ) : (
+            {backdrop ?? (
               <GlassBackdrop borderRadius={theme.radius.xl} variant="weather" />
             )}
-            {weather ? (
-              <GestureDetector gesture={dragGesture}>
-                <View
-                  collapsable={false}
-                  style={{ paddingHorizontal: theme.spacing.lg }}
-                >
+            <GestureDetector gesture={dragGesture}>
+              <View
+                collapsable={false}
+                style={{ paddingHorizontal: theme.spacing.lg }}
+              >
+                {weather ? (
                   <Pressable
                     accessibilityRole="button"
                     accessibilityLabel={closeLabel}
@@ -169,18 +166,40 @@ export function AppBottomSheet({
                   >
                     {handle}
                   </Pressable>
-                </View>
-              </GestureDetector>
-            ) : (
-              <View style={{ paddingHorizontal: theme.spacing.lg }}>
-                <SheetHeader
-                  title={title}
-                  closeLabel={closeLabel}
-                  onClose={() => close()}
-                  gesture={dragGesture}
-                />
+                ) : (
+                  handle
+                )}
+                {!weather ? (
+                  <View style={styles.heading}>
+                    <AppText
+                      accessibilityRole="header"
+                      variant="sectionTitle"
+                      style={styles.grow}
+                    >
+                      {title}
+                    </AppText>
+                    <Pressable
+                      accessibilityRole="button"
+                      accessibilityLabel={closeLabel}
+                      onPress={() => close()}
+                      style={[
+                        styles.control,
+                        {
+                          minWidth: theme.layout.compactTouchTarget,
+                          minHeight: theme.layout.compactTouchTarget,
+                        },
+                      ]}
+                    >
+                      <AppIcon
+                        name="close"
+                        size={theme.layout.iconSmall}
+                        color={theme.colors.textSecondary}
+                      />
+                    </Pressable>
+                  </View>
+                ) : null}
               </View>
-            )}
+            </GestureDetector>
             <ScrollView
               key={contentKey}
               scrollEnabled={scrollEnabled}
@@ -207,7 +226,7 @@ export function AppBottomSheet({
                   paddingHorizontal: theme.spacing.lg,
                   paddingTop: theme.spacing.md,
                   borderTopWidth: StyleSheet.hairlineWidth,
-                  borderTopColor: theme.colors.softActionBorder,
+                  borderTopColor: backdrop === false ? theme.colors.border : theme.colors.softActionBorder,
                 }}
               >
                 {footer}
@@ -219,15 +238,16 @@ export function AppBottomSheet({
     </Modal>
   );
 }
-
 const styles = StyleSheet.create({
   fill: { flex: 1 },
   backdrop: { flex: 1, justifyContent: "flex-end", alignItems: "center" },
-
   sheet: {
     width: "100%",
     maxHeight: "100%",
     overflow: "hidden",
     flexShrink: 1,
   },
+  heading: { flexDirection: "row", alignItems: "center" },
+  grow: { flex: 1 },
+  control: { alignItems: "center", justifyContent: "center" },
 });

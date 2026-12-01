@@ -23,14 +23,18 @@ class TestApiError extends Error {
     this.code = code;
   }
 }
-function harness() {
+function harness(hasSchedule = false) {
   let cursor = 0;
   const state: unknown[] = [];
   const writes: { kind: string; value: unknown }[] = [];
   let returned = 0;
   let fail = false;
   const latest: {
-    data?: { id: string; canApply: boolean; proposal: { status: string } };
+    data?: {
+      id: string;
+      canApply: boolean;
+      proposal: { status: string; days?: { stops: object[] }[] };
+    };
     error?: TestApiError;
     isPending: boolean;
     refetch: () => Promise<void>;
@@ -89,6 +93,7 @@ function harness() {
     "../components/trip-planning-preview": {
       TripPlanningPreview: "TripPlanningPreview",
     },
+    "../components/trip-delete-alert": { TripDeleteAlert: "TripDeleteAlert" },
     "../components/trip-planning-feedback": {
       TripPlanningErrorCard: "TripPlanningErrorCard",
       TripPlanningLoadingCard: "TripPlanningLoadingCard",
@@ -110,7 +115,7 @@ function harness() {
     },
     "../api/itinerary-hooks": {
       useTripItineraryQuery: () => ({
-        data: { days: [] },
+        data: { days: hasSchedule ? [{ stops: [{}, {}] }] : [] },
         refetch: async () => {},
       }),
     },
@@ -125,14 +130,14 @@ function harness() {
             latest.data = {
               id: "stored-draft",
               canApply: true,
-              proposal: { status: "READY_WITH_WARNINGS" },
+              proposal: { status: "READY_WITH_WARNINGS", days: [{ stops: [{}] }] },
             };
           },
         },
         apply: {
           isPending: false,
-          mutateAsync: async (id: string) => {
-            writes.push({ kind: "apply", value: id });
+          mutateAsync: async (request: { draftId: string; replaceExisting: boolean }) => {
+            writes.push({ kind: "apply", value: { ...request } });
           },
         },
       }),
@@ -175,8 +180,32 @@ test("empty trip opens a form; preview does not apply until the user confirms", 
   (apply.props.onPress as () => void)();
   await tick();
   assert.equal(h.writes[1].kind, "apply");
-  assert.equal(h.writes[1].value, "stored-draft");
+  assert.deepEqual(h.writes[1].value, { draftId: "stored-draft", replaceExisting: false });
   assert.equal(h.returned(), 1);
+});
+
+test("a scheduled trip opens a draft and sends replacement only after confirmation", async () => {
+  const h = harness(true);
+  const form = nodes(h.render(), "TripPlanningForm")[0];
+  await (form.props.onSubmit as (value: unknown) => Promise<void>)({ text: "history" });
+  const replace = nodes(h.render(), "AppButton").find(
+    (node) => node.props.children === "Thay thế lịch trình",
+  )!;
+  (replace.props.onPress as () => void)();
+  const dialog = nodes(h.render(), "TripDeleteAlert")[0];
+  assert.match(String(dialog.props.hint), /2 lượt ghé/);
+  assert.equal(dialog.props.cancelLabel, "Giữ lịch hiện tại");
+  (dialog.props.onCancel as () => void)();
+  assert.equal(nodes(h.render(), "TripDeleteAlert").length, 0);
+  assert.equal(h.writes.length, 1);
+
+  (replace.props.onPress as () => void)();
+  (nodes(h.render(), "TripDeleteAlert")[0].props.onConfirm as () => void)();
+  await tick();
+  assert.deepEqual(h.writes[1], {
+    kind: "apply",
+    value: { draftId: "stored-draft", replaceExisting: true },
+  });
 });
 
 test("reopening loads a stored preview and blocked drafts disable apply", () => {

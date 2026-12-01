@@ -38,9 +38,9 @@ export function usePlanningDraft(tripId: string | undefined) {
 
   const apply = useMutation({
     retry: false,
-    mutationFn: async (draftId: string) => {
+    mutationFn: async ({ draftId, replaceExisting }: { draftId: string; replaceExisting: boolean }) => {
       const session = authSession.getVersion();
-      const itinerary = await planningApi.apply(tripId ?? "", draftId);
+      const itinerary = await planningApi.apply(tripId ?? "", draftId, replaceExisting);
       if (session !== authSession.getVersion()) throw new ApiError("CANCELLED");
       await client.cancelQueries({
         queryKey: tripQueryKeys.itinerary(owner, tripId),

@@ -83,6 +83,13 @@ const vi = {
   issues: "Lưu ý trước khi áp dụng",
   blocked: "Cần điều chỉnh yêu cầu trước khi áp dụng.",
   apply: "Áp dụng lịch trình",
+  replace: "Thay thế lịch trình",
+  keepCurrent: "Giữ lịch hiện tại",
+  confirmReplacement: "Xác nhận thay thế",
+  replacementRequired: "Chuyến đi đã có lịch. Tải lại để xem lịch hiện tại và xác nhận thay thế.",
+  replacementPreview: "Bản nháp được tạo riêng. Lịch hiện tại chỉ đổi khi bạn xác nhận thay thế.",
+  replacementSummary: (oldDays: number, oldStops: number, newDays: number, newStops: number) =>
+    `Lịch hiện tại có ${oldDays} ngày có điểm ghé và ${oldStops} lượt ghé. Bản nháp có ${newDays} ngày có điểm ghé và ${newStops} lượt ghé. Toàn bộ lịch hiện tại sẽ được thay bằng bản nháp.`,
   edit: "Chỉnh yêu cầu / tạo lại",
   retry: "Thử lại yêu cầu này",
   retryApply: "Thử áp dụng lại",
@@ -93,7 +100,7 @@ const vi = {
   generic: "Yêu cầu chưa hoàn tất. Kiểm tra kết nối rồi thử lại.",
   network: "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.",
   timeout:
-    "Yêu cầu mất nhiều thời gian hơn dự kiến. Hãy thử lại; lịch trình hiện tại chưa bị thay đổi.",
+    "Yêu cầu mất nhiều thời gian hơn dự kiến. Hãy tải lại để kiểm tra trạng thái mới nhất.",
   server: "Máy chủ đang gặp sự cố tạm thời. Hãy thử lại sau ít phút.",
   aiUnavailable:
     "Dịch vụ gợi ý AI chưa phản hồi. Hãy thử lại sau; nếu lỗi tiếp tục, liên hệ quản trị viên.",
@@ -203,6 +210,13 @@ const en: typeof vi = {
   issues: "Review before applying",
   blocked: "Adjust your request before applying.",
   apply: "Apply itinerary",
+  replace: "Replace itinerary",
+  keepCurrent: "Keep current itinerary",
+  confirmReplacement: "Confirm replacement",
+  replacementRequired: "This trip already has an itinerary. Reload to review it and confirm replacement.",
+  replacementPreview: "Drafts are created separately. Your itinerary changes when you confirm replacement.",
+  replacementSummary: (oldDays: number, oldStops: number, newDays: number, newStops: number) =>
+    `The current itinerary has ${oldDays} days with stops and ${oldStops} visits. The draft has ${newDays} days with stops and ${newStops} visits. The draft will replace the entire current itinerary.`,
   edit: "Edit request / generate again",
   retry: "Retry this request",
   retryApply: "Try applying again",
@@ -214,7 +228,7 @@ const en: typeof vi = {
     "The request could not be completed. Check your connection and try again.",
   network: "Could not connect to the server. Check your network and try again.",
   timeout:
-    "The request took longer than expected. Try again; your current itinerary has not changed.",
+    "The request took longer than expected. Reload to check the latest status.",
   server:
     "The server is temporarily unavailable. Please try again in a few minutes.",
   aiUnavailable:

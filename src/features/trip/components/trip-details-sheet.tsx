@@ -5,7 +5,7 @@ import { useTripDetailsCopy } from "../i18n/trip-details-copy";
 
 type TripDetailsSheetProps = Omit<
   ComponentProps<typeof AppBottomSheet>,
-  "closeLabel" | "decoration"
+  "closeLabel" | "backdrop"
 >;
 
 export function TripDetailsSheet(props: TripDetailsSheetProps) {
@@ -15,7 +15,7 @@ export function TripDetailsSheet(props: TripDetailsSheetProps) {
     <AppBottomSheet
       {...props}
       closeLabel={copy.close}
-      decoration={<WeatherAtmosphere />}
+      backdrop={<WeatherAtmosphere />}
     />
   );
 }

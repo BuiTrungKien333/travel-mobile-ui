@@ -75,6 +75,13 @@ export type AppColorTokens = {
   onHero: string;
   onHeroMuted: string;
   navigationSurface: string;
+  guidanceSurface: string;
+  guidanceSecondarySurface: string;
+  onGuidance: string;
+  navigationRoute: string;
+  navigationExit: string;
+  navigationControlSurface: string;
+  onNavigationControl: string;
   navigationIndicator: string;
   navigationActive: string;
   navigationInactive: string;
@@ -203,6 +210,13 @@ export const lightColors: AppColorTokens = {
   onHero: palette.white,
   onHeroMuted: palette.primary100,
   navigationSurface: "rgba(255, 255, 255, 0.80)",
+  guidanceSurface: palette.primary700,
+  guidanceSecondarySurface: palette.primary800,
+  onGuidance: palette.white,
+  navigationRoute: palette.primary700,
+  navigationExit: "#B91C1C",
+  navigationControlSurface: palette.white,
+  onNavigationControl: palette.gray900,
   navigationIndicator: "rgba(33, 181, 195, 0.16)",
   navigationActive: palette.primary700,
   navigationInactive: "#365F69",
@@ -335,6 +349,13 @@ export const darkColors: AppColorTokens = {
   onHero: palette.white,
   onHeroMuted: palette.primary100,
   navigationSurface: "rgba(16, 32, 36, 0.88)",
+  guidanceSurface: palette.primary800,
+  guidanceSecondarySurface: palette.primary900,
+  onGuidance: palette.white,
+  navigationRoute: palette.primary400,
+  navigationExit: lightColors.navigationExit,
+  navigationControlSurface: palette.gray900,
+  onNavigationControl: palette.white,
   navigationIndicator: "rgba(78, 207, 217, 0.18)",
   navigationActive: palette.primary200,
   navigationInactive: "#B2CFD4",

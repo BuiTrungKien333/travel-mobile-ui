@@ -25,6 +25,7 @@ import { usePlanningCopy } from "../i18n/planning-copy";
 import { supportsAiPlanning } from "../utils/planning-eligibility";
 import { TripPlanningForm } from "../components/trip-planning-form";
 import { TripPlanningPreview } from "../components/trip-planning-preview";
+import { TripDeleteAlert } from "../components/trip-delete-alert";
 import {
   TripPlanningErrorCard,
   TripPlanningLoadingCard,
@@ -39,6 +40,7 @@ export function TripPlanningScreen({ tripId }: { tripId?: string }) {
   const [editing, setEditing] = useState(false);
   const [failure, setFailure] = useState<unknown>();
   const [request, setRequest] = useState<CreatePlanningDraft>();
+  const [replacement, setReplacement] = useState<{ draftId: string; summary: string }>();
   const lock = useRef(false);
   const pending = create.isPending || apply.isPending;
   const draft = latest.data;
@@ -52,13 +54,14 @@ export function TripPlanningScreen({ tripId }: { tripId?: string }) {
       serverPending);
   const error = failure ?? trip.error ?? itinerary.error ?? latest.error;
   const problem = planningProblem(error, copy);
-  const empty =
-    itinerary.data?.days.every((day) => day.stops.length === 0) === true;
-  const eligible = trip.data && supportsAiPlanning(trip.data.trip) && empty;
+  const currentDays = itinerary.data?.days.filter((day) => day.stops.length > 0) ?? [];
+  const hasSchedule = currentDays.length > 0;
+  const eligible = trip.data && supportsAiPlanning(trip.data.trip);
   const conflict =
     error instanceof ApiError &&
     ["TRIP_008", "TRIP_002", "DRAFT_002"].includes(error.code);
   const errorCode = error instanceof ApiError ? error.code : undefined;
+  const requiresReload = conflict || errorCode === "DRAFT_006";
   const canRetryRequest =
     !!request &&
     !conflict &&
@@ -103,21 +106,42 @@ export function TripPlanningScreen({ tripId }: { tripId?: string }) {
     }
   }
 
-  async function applyDraft() {
-    if (lock.current || !draft) return;
+  async function applyDraft(draftId: string, replaceExisting: boolean) {
+    if (lock.current) return;
     lock.current = true;
     setFailure(undefined);
     try {
-      await apply.mutateAsync(draft.id);
+      await apply.mutateAsync({ draftId, replaceExisting });
+      setReplacement(undefined);
       back();
     } catch (e) {
+      setReplacement(undefined);
       setFailure(e);
     } finally {
       lock.current = false;
     }
   }
 
+  function requestApply() {
+    if (lock.current || !draft?.canApply || !itinerary.data || requiresReload) return;
+    if (!hasSchedule) {
+      void applyDraft(draft.id, false);
+      return;
+    }
+    const proposedDays = draft.proposal.days.filter((day) => day.stops.length > 0);
+    setReplacement({
+      draftId: draft.id,
+      summary: copy.replacementSummary(
+        currentDays.length,
+        currentDays.reduce((count, day) => count + day.stops.length, 0),
+        proposedDays.length,
+        proposedDays.reduce((count, day) => count + day.stops.length, 0),
+      ),
+    });
+  }
+
   function reload() {
+    if (conflict) setEditing(true);
     setFailure(undefined);
     setRequest(undefined);
     void Promise.all([trip.refetch(), itinerary.refetch(), latest.refetch()]);
@@ -184,11 +208,11 @@ export function TripPlanningScreen({ tripId }: { tripId?: string }) {
                   {copy.retry}
                 </AppButton>
               ) : null}
-              {failure && !request && draft?.canApply ? (
+              {failure && !request && draft?.canApply && !requiresReload ? (
                 <AppButton
                   variant="outline"
                   disabled={pending}
-                  onPress={() => void applyDraft()}
+                  onPress={requestApply}
                 >
                   {copy.retryApply}
                 </AppButton>
@@ -206,7 +230,7 @@ export function TripPlanningScreen({ tripId }: { tripId?: string }) {
                   {copy.newRequest}
                 </AppButton>
               ) : null}
-              {!failure && errorCode !== "DRAFT_003" ? (
+              {requiresReload || (!failure && errorCode !== "DRAFT_003") ? (
                 <AppButton
                   variant="outline"
                   disabled={pending}
@@ -237,10 +261,10 @@ export function TripPlanningScreen({ tripId }: { tripId?: string }) {
                   <TripPlanningPreview key={draft.id} draft={draft} />
                   <AppButton
                     loading={apply.isPending}
-                    disabled={!draft.canApply || conflict || !!failure}
-                    onPress={() => void applyDraft()}
+                    disabled={!draft.canApply || !itinerary.data || requiresReload || !!failure}
+                    onPress={requestApply}
                   >
-                    {copy.apply}
+                    {hasSchedule ? copy.replace : copy.apply}
                   </AppButton>
                   {apply.isPending ? (
                     <TripPlanningLoadingCard
@@ -260,18 +284,36 @@ export function TripPlanningScreen({ tripId }: { tripId?: string }) {
                   </AppButton>
                 </>
               ) : trip.data ? (
-                <TripPlanningForm
-                  key={draft?.id ?? "new"}
-                  trip={trip.data.trip}
-                  initial={draft?.input}
-                  pending={create.isPending}
-                  onSubmit={generate}
-                />
+                <>
+                  {hasSchedule ? (
+                    <AppText variant="body" tone="muted">{copy.replacementPreview}</AppText>
+                  ) : null}
+                  <TripPlanningForm
+                    key={draft?.id ?? "new"}
+                    trip={trip.data.trip}
+                    initial={draft?.input}
+                    pending={create.isPending}
+                    onSubmit={generate}
+                  />
+                </>
               ) : null}
             </>
           )}
         </ScrollView>
       </KeyboardAvoidingView>
+      {replacement ? (
+        <TripDeleteAlert
+          title={copy.replace}
+          hint={replacement.summary}
+          busy={apply.isPending}
+          confirmLabel={copy.confirmReplacement}
+          cancelLabel={copy.keepCurrent}
+          onCancel={() => {
+            if (!lock.current) setReplacement(undefined);
+          }}
+          onConfirm={() => void applyDraft(replacement.draftId, true)}
+        />
+      ) : null}
     </ScreenSafeArea>
   );
 }
@@ -297,6 +339,8 @@ function planningProblem(
       return copy.unsupported;
     case "DRAFT_005":
       return copy.failed;
+    case "DRAFT_006":
+      return copy.replacementRequired;
     case "AI_003":
       return copy.limited;
     case "AI_001":
