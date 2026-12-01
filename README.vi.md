@@ -44,7 +44,6 @@ Chỉ khi chưa có `.env`:
 - **PowerShell:** `Copy-Item .env.example .env`
 - **Bash:** `cp .env.example .env`
 
-
 - **Xem giao diện mẫu:** Đặt `EXPO_PUBLIC_UI_PREVIEW=true` để mở màn hình mẫu mà không cần backend.
 - **Dữ liệu thật:** Giữ `EXPO_PUBLIC_UI_PREVIEW=false`, khởi động backend, nạp dữ liệu demo và đăng nhập bằng tài khoản được ghi trong Quick Start backend.
 
@@ -115,9 +114,9 @@ npm run ios
 
 | Hạng mục                                              | Hiện thực kỹ thuật                                                                                                                                                                                                         |
 | :---------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **🗺️ Bản đồ & GPS** | Mapbox hiển thị bản đồ và tuyến đường trên native và Web. Dẫn đường từng chặng hiện chạy trên Android với tuyến Geoapify qua backend. |
+| **🗺️ Bản đồ & GPS**                                   | Mapbox hiển thị bản đồ và tuyến đường trên native và Web. Dẫn đường từng chặng hiện chạy trên Android với tuyến Geoapify qua backend.                                                                                      |
 | **👆 Lịch trình tương tác cử chỉ & Xem trước tối ưu** | Xây dựng bằng **Reanimated 4** và **Gesture Handler**: chia màn hình bản đồ/lịch trình co giãn `35% / 80%`, kéo-thả sắp xếp điểm dừng, khóa cố định các điểm đã ghé/ghim và so sánh trực quan phương án tối ưu Held–Karp.  |
-| **🔐 Xác thực & phiên đăng nhập** | Native lưu refresh token bằng SecureStore. Web giữ token trong bộ nhớ nên tải lại trang có thể cần đăng nhập lại. |
+| **🔐 Xác thực & phiên đăng nhập**                     | Native lưu refresh token bằng SecureStore. Web giữ token trong bộ nhớ nên tải lại trang có thể cần đăng nhập lại.                                                                                                          |
 | **📸 Chụp ảnh Offline-First & Nhật ký kỷ niệm**       | Tích hợp `expo-camera`, `expo-image-picker` và `expo-image`; ảnh chụp nhanh chưa gắn chuyến được lưu tạm cục bộ trong mục **Xem sau** và đồng bộ lên Cloudinary khi gắn chuyến.                                            |
 | **🎨 Hệ thống thiết kế & Đa ngôn ngữ**                | Bộ token ngữ nghĩa sáng/tối theo nhận diện **Ocean Teal (`#21B5C3`)** (`src/theme`), phông chữ Roboto, xử lý safe-area & bàn phím chuẩn chỉnh, hỗ trợ đầy đủ **Tiếng Việt / Tiếng Anh** (`src/i18n`, mặc định Tiếng Việt). |
 
@@ -127,14 +126,14 @@ npm run ios
 
 WeGo Mobile áp dụng kiến trúc **feature-first** nghiêm ngặt, phân tách rõ trách nhiệm từng lớp trạng thái để tránh trùng lặp dữ liệu:
 
-| Lớp chức năng                    | Công nghệ chuẩn           | Quy tắc sở hữu                                                    |
-| :------------------------------- | :------------------------ | :---------------------------------------------------------------- |
-| **Điều hướng & Deep Link**       | `expo-router`             | Route mỏng trong `src/app/`; kiểm tra tham số route ngay tại biên |
-| **Trạng thái máy chủ**           | `@tanstack/react-query`   | Toàn bộ query/mutation qua feature hooks; hỗ trợ hủy yêu cầu      |
-| **Giao tiếp HTTP**               | `axios` client dùng chung | Tập trung base URL, timeout, JWT interceptor & chuẩn hóa lỗi      |
-| **Biểu mẫu & Xác thực**          | `react-hook-form` + `zod` | Form quản lý giá trị nhập; Zod xác thực dữ liệu tại biên runtime  |
-| **Trạng thái UI xuyên màn hình** | `zustand`                 | Store nhỏ theo miền nghiệp vụ; không sao chép dữ liệu React Query |
-| **Dữ liệu nhạy cảm** | SecureStore trên native, bộ nhớ trên Web | Native lưu refresh token. Web giữ token trong bộ nhớ. |
+| Lớp chức năng                    | Công nghệ chuẩn                          | Quy tắc sở hữu                                                    |
+| :------------------------------- | :--------------------------------------- | :---------------------------------------------------------------- |
+| **Điều hướng & Deep Link**       | `expo-router`                            | Route mỏng trong `src/app/`; kiểm tra tham số route ngay tại biên |
+| **Trạng thái máy chủ**           | `@tanstack/react-query`                  | Toàn bộ query/mutation qua feature hooks; hỗ trợ hủy yêu cầu      |
+| **Giao tiếp HTTP**               | `axios` client dùng chung                | Tập trung base URL, timeout, JWT interceptor & chuẩn hóa lỗi      |
+| **Biểu mẫu & Xác thực**          | `react-hook-form` + `zod`                | Form quản lý giá trị nhập; Zod xác thực dữ liệu tại biên runtime  |
+| **Trạng thái UI xuyên màn hình** | `zustand`                                | Store nhỏ theo miền nghiệp vụ; không sao chép dữ liệu React Query |
+| **Dữ liệu nhạy cảm**             | SecureStore trên native, bộ nhớ trên Web | Native lưu refresh token. Web giữ token trong bộ nhớ.             |
 
 ---
 
@@ -199,7 +198,7 @@ npm test
 ## 📬 Repository liên quan & Liên hệ
 
 - **Backend & Cổng quản trị:** [BuiTrungKien333/travel-system](https://github.com/BuiTrungKien333/travel-system) (Spring Boot 4.1, PostgreSQL 17 + `pgvector`, AI RAG lai, Next.js Admin)
-- **Tác giả:** Bùi Trung Kiên — [GitHub (@BuiTrungKien333)](https://github.com/BuiTrungKien333)
+- **Tác giả:** Các thành viên N10 môn Lập trình WWW (Java)
 
 ---
 

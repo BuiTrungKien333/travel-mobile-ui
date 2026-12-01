@@ -44,7 +44,6 @@ If `.env` does not exist:
 - **PowerShell:** `Copy-Item .env.example .env`
 - **Bash:** `cp .env.example .env`
 
-
 - **UI preview:** Set `EXPO_PUBLIC_UI_PREVIEW=true` to explore sample screens without a backend.
 - **Connected mode:** Keep `EXPO_PUBLIC_UI_PREVIEW=false`, start the backend, seed demo data and sign in with the account in the backend Quick Start.
 
@@ -113,13 +112,13 @@ npm run ios
 
 ## ⚡ Mobile Engineering Highlights
 
-| Area                                           | Implementation Details                                                                                                                                                                                                            |
-| :--------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **🗺️ Maps & GPS** | Mapbox renders maps and routes on native and Web. Turn-by-turn guidance currently runs on Android and uses Geoapify routing through the backend. |
-| **👆 Gesture-Driven Timeline & Route Preview** | Built with **Reanimated 4** and **Gesture Handler**: collapsible `35% / 80%` map-timeline split, drag-and-drop stop reordering, locked visited/pinned stop prefixes, and side-by-side Held–Karp optimization previews.            |
-| **🔐 Authentication & Sessions** | Native stores refresh tokens in SecureStore. Web keeps tokens in memory, so reloading may require signing in again. |
-| **📸 Offline-First Capture & Memories**        | Integrates `expo-camera`, `expo-image-picker`, and `expo-image`; quick captures without an active trip queue locally in **"Save for Later" (`Xem sau`)** and sync to Cloudinary once attached.                                    |
-| **🎨 Design System & Localization**            | **Ocean Teal (`#21B5C3`)** semantic light/dark token architecture (`src/theme`), Roboto typography, safe-area & keyboard handling, and full **Vietnamese / English** i18n (`src/i18n`, Vietnamese default).                       |
+| Area                                           | Implementation Details                                                                                                                                                                                                 |
+| :--------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **🗺️ Maps & GPS**                              | Mapbox renders maps and routes on native and Web. Turn-by-turn guidance currently runs on Android and uses Geoapify routing through the backend.                                                                       |
+| **👆 Gesture-Driven Timeline & Route Preview** | Built with **Reanimated 4** and **Gesture Handler**: collapsible `35% / 80%` map-timeline split, drag-and-drop stop reordering, locked visited/pinned stop prefixes, and side-by-side Held–Karp optimization previews. |
+| **🔐 Authentication & Sessions**               | Native stores refresh tokens in SecureStore. Web keeps tokens in memory, so reloading may require signing in again.                                                                                                    |
+| **📸 Offline-First Capture & Memories**        | Integrates `expo-camera`, `expo-image-picker`, and `expo-image`; quick captures without an active trip queue locally in **"Save for Later" (`Xem sau`)** and sync to Cloudinary once attached.                         |
+| **🎨 Design System & Localization**            | **Ocean Teal (`#21B5C3`)** semantic light/dark token architecture (`src/theme`), Roboto typography, safe-area & keyboard handling, and full **Vietnamese / English** i18n (`src/i18n`, Vietnamese default).            |
 
 ---
 
@@ -127,14 +126,14 @@ npm run ios
 
 WeGo Mobile follows a strict **feature-first architecture** with clear separation of state layers so no value is duplicated across stores:
 
-| Concern                       | Approved Tool             | Ownership Rule                                                         |
-| :---------------------------- | :------------------------ | :--------------------------------------------------------------------- |
-| **Routing & Deep Links**      | `expo-router`             | Thin route files in `src/app/`; route params validated at boundary     |
-| **Server State & Caching**    | `@tanstack/react-query`   | All API queries/mutations via feature hooks; cancellation-aware        |
-| **HTTP Transport**            | Shared `axios` client     | Centralized base URL, timeouts, JWT interceptors & error normalization |
-| **Forms & Validation**        | `react-hook-form` + `zod` | Forms own input values; Zod validates runtime boundaries               |
-| **Cross-Screen Client State** | `zustand`                 | Small domain-focused slices; never duplicates React Query data         |
-| **Sensitive Credentials** | SecureStore on native, memory on Web | Native persists the refresh token. Web keeps tokens in memory. |
+| Concern                       | Approved Tool                        | Ownership Rule                                                         |
+| :---------------------------- | :----------------------------------- | :--------------------------------------------------------------------- |
+| **Routing & Deep Links**      | `expo-router`                        | Thin route files in `src/app/`; route params validated at boundary     |
+| **Server State & Caching**    | `@tanstack/react-query`              | All API queries/mutations via feature hooks; cancellation-aware        |
+| **HTTP Transport**            | Shared `axios` client                | Centralized base URL, timeouts, JWT interceptors & error normalization |
+| **Forms & Validation**        | `react-hook-form` + `zod`            | Forms own input values; Zod validates runtime boundaries               |
+| **Cross-Screen Client State** | `zustand`                            | Small domain-focused slices; never duplicates React Query data         |
+| **Sensitive Credentials**     | SecureStore on native, memory on Web | Native persists the refresh token. Web keeps tokens in memory.         |
 
 ---
 
@@ -199,7 +198,7 @@ npm test
 ## 📬 Related Repository & Contact
 
 - **Backend & Admin Portal:** [BuiTrungKien333/travel-system](https://github.com/BuiTrungKien333/travel-system) (Spring Boot 4.1, PostgreSQL 17 + `pgvector`, Hybrid AI RAG, Next.js Admin)
-- **Author:** Bùi Trung Kiên — [GitHub (@BuiTrungKien333)](https://github.com/BuiTrungKien333)
+- **Author:** Members of the N10 group for the WWW Programming (Java) course
 
 ---
 
