@@ -1,6 +1,6 @@
 # Google Sign-In cho Tripzy
 
-**Dev web hiện tại · 05/11/2026:** frontend `http://localhost:8082`, backend `http://localhost:18080`. Backend dev mặc định `GOOGLE_LINK_URL=http://localhost:8082/google-link`; xác thực email và reset lần lượt mở `/verify-email`, `/reset-password` trên cùng frontend. Khởi động lại backend sau khi sửa env/config. Các email đã gửi vẫn chứa link cũ, cần yêu cầu link mới.
+**Dev web hiện tại · 05/11/2026:** frontend `http://localhost:8082`, backend `http://localhost:18081`. Backend dev mặc định `GOOGLE_LINK_URL=http://localhost:8082/google-link`; xác thực email và reset lần lượt mở `/verify-email`, `/reset-password` trên cùng frontend. Khởi động lại backend sau khi sửa env/config. Các email đã gửi vẫn chứa link cũ, cần yêu cầu link mới.
 
 Web đang dùng Google Identity Services **popup callback**, không dùng custom scheme làm OAuth redirect. Trong Web OAuth client ở Google Cloud Console → Authorized JavaScript origins, thêm `http://localhost` và **`http://localhost:8082`** theo [hướng dẫn chính thức](https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid). `GOOGLE_LINK_URL` là email xác nhận liên kết khi cần chứng minh quyền sở hữu hộp thư, không thay thế authorized origin của Google. Chạy native thì override các link bằng scheme của bản development build.
 
@@ -52,13 +52,13 @@ Thay placeholder bằng **toàn bộ ID Google cấp**, không nối hậu tố 
 Mobile `E:/travel-mobile-ui/.env`:
 
 ```dotenv
-EXPO_PUBLIC_API_URL=http://<IP LAN máy chạy backend>:8080
+EXPO_PUBLIC_API_URL=http://<IP LAN máy chạy backend>:18081
 GOOGLE_ANDROID_PACKAGE_NAME=<package name bạn đã đăng ký>
 GOOGLE_IOS_BUNDLE_ID=<bundle identifier bạn đã đăng ký>
 EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID=<iOS OAuth client ID thật>.apps.googleusercontent.com
 ```
 
-Chỉ Android có thể để trống hai biến iOS. Chỉ iOS có thể để trống Android package. Android emulator dùng `http://10.0.2.2:8080`; iOS simulator/web cùng máy dùng `http://localhost:8080`. Backend phải cho phép CORS đúng web origin khi thử web. Rebuild app sau khi đổi package/bundle/client ID/plugin; restart Metro và backend sau khi đổi env. ID công khai được phép nằm trong app, credential gửi mail/JWT signing keys không được dùng `EXPO_PUBLIC_*`.
+Chỉ Android có thể để trống hai biến iOS. Chỉ iOS có thể để trống Android package. Android emulator dùng `http://10.0.2.2:18081`; iOS simulator/web cùng máy dùng `http://localhost:18081`. Backend phải cho phép CORS đúng web origin khi thử web. Rebuild app sau khi đổi package/bundle/client ID/plugin; restart Metro và backend sau khi đổi env. ID công khai được phép nằm trong app, credential gửi mail/JWT signing keys không được dùng `EXPO_PUBLIC_*`.
 
 Production dùng HTTPS API và URL link từ domain tin cậy, ví dụ `https://<domain>/google-link`. Cấu hình App Links/Universal Links và trang fallback tương ứng để mở app hoặc xác nhận trên web; dev custom scheme chỉ được profile `dev` cho phép.
 

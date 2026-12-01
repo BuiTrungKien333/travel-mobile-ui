@@ -52,11 +52,10 @@ function harness(ids = ["square", "lake", "museum"]) {
     },
     "@/hooks/use-app-theme": { useAppTheme: () => ({ ...tokens, colors: {} }) },
     "@/hooks/use-i18n": { useI18n: () => ({ locale: "vi" }) },
-    "@/components/common/glass-backdrop": { GlassBackdrop: "GlassBackdrop" },
+    "@/components/common/app-bottom-sheet": { AppBottomSheet: "AppBottomSheet" },
     "@/components/ui/app-button": { AppButton: "AppButton" },
     "@/components/ui/app-icon": { AppIcon: "AppIcon" },
     "@/components/ui/app-text": { AppText: "AppText" },
-    "./trip-details-sheet": { TripDetailsSheet: "TripDetailsSheet" },
     "./trip-reorder": { TripReorderList: "TripReorderList" },
     "../hooks/use-trip-timeline-drag": {
       useTripTimelineDrag: (options: {

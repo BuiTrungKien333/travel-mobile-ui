@@ -1,6 +1,6 @@
 # Tích hợp auth
 
-**Dev web hiện tại · 05/11/2026:** frontend `http://localhost:8082`, API `http://localhost:18080`. Các URL trong email dùng `http://localhost:8082/verify-email`, `/reset-password` và `/google-link`. Đã đổi fallback profile dev, local backend env và env example; CORS dev đã có origin 8082. Khởi động lại backend để áp dụng, gửi lại link mới; email cũ không tự đổi URL. Native dùng scheme override theo hướng dẫn bên dưới. Google popup cần authorized origin 8082 ở Cloud Console, xem [google-auth.md](google-auth.md).
+**Dev web hiện tại · 05/11/2026:** frontend `http://localhost:8082`, API `http://localhost:18081`. Các URL trong email dùng `http://localhost:8082/verify-email`, `/reset-password` và `/google-link`. Đã đổi fallback profile dev, local backend env và env example; CORS dev đã có origin 8082. Khởi động lại backend để áp dụng, gửi lại link mới; email cũ không tự đổi URL. Native dùng scheme override theo hướng dẫn bên dưới. Google popup cần authorized origin 8082 ở Cloud Console, xem [google-auth.md](google-auth.md).
 
 **Review Phase 1 · 03/11/2026:** đã chạy 337 tests backend/194 mobile, sửa cache khi Google link đổi account; các giới hạn và nghiệm thu còn lại được ghi ở [PHASE-1-AUTH-REVIEW-2026-11-03.md](PHASE-1-AUTH-REVIEW-2026-11-03.md). Không coi build/tests là xác nhận SMTP/Google/device thật.
 
@@ -18,7 +18,7 @@
 
 1. Backend: khởi động lại `TravelApplication` trong `E:/travel-system/backend` với profile `dev` để áp dụng Flyway V6/V7. Profile này đọc `.env` tại thư mục backend. Cần PostgreSQL và hai biến `JWT_SECRET_KEY`, `JWT_REFRESH_KEY` là khóa Base64 riêng, mỗi khóa ít nhất 32 byte; không dùng khóa ví dụ/test trong môi trường thật.
 2. Cấu hình SMTP theo phần dưới. Email mặc định **tắt**: đăng ký/gửi lại/quên mật khẩu trả `503 AUTH_010` cho đến khi bật; đăng nhập tài khoản đã xác thực vẫn hoạt động.
-3. Mobile: đặt `EXPO_PUBLIC_API_URL` theo `.env.example`, rồi khởi động Metro. Điện thoại dùng IP LAN của backend, cùng mạng và truy cập được port 8080; Android emulator dùng `http://10.0.2.2:8080`, web trên máy dùng `http://localhost:8080`. HTTP chỉ được phép trong development.
+3. Mobile: đặt `EXPO_PUBLIC_API_URL` theo `.env.example`, rồi khởi động Metro. Điện thoại dùng IP LAN của backend, cùng mạng và truy cập được port 18081; Android emulator dùng `http://10.0.2.2:18081`, web trên máy dùng `http://localhost:18081`. HTTP chỉ được phép trong development.
 4. Đăng ký → xem email → mở link → bấm xác nhận → quay lại đăng nhập. Không tự đăng nhập sau xác thực. Thử quên mật khẩu → mở link → nhập/xác nhận mật khẩu mới → đăng nhập lại. Đặt lại mật khẩu vô hiệu mọi phiên cũ.
 
 Ứng dụng chỉ dùng giao diện sáng, mặc định tiếng Việt, hỗ trợ tiếng Anh; input giữ cỡ chữ 14. Loading/error và nội dung email có VI/EN. Cấu hình Google Sign-In và Flyway V8 xem [google-auth.md](./google-auth.md).
