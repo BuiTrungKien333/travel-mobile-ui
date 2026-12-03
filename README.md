@@ -114,11 +114,11 @@ npm run ios
 
 | Area                                           | Implementation Details                                                                                                                                                                                                 |
 | :--------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **🗺️ Maps & GPS**                              | Mapbox renders maps and routes on native and Web. Turn-by-turn guidance currently runs on Android and uses Geoapify routing through the backend.                                                                       |
-| **👆 Gesture-Driven Timeline & Route Preview** | Built with **Reanimated 4** and **Gesture Handler**: collapsible `35% / 80%` map-timeline split, drag-and-drop stop reordering, locked visited/pinned stop prefixes, and side-by-side Held–Karp optimization previews. |
-| **🔐 Authentication & Sessions**               | Native stores refresh tokens in SecureStore. Web keeps tokens in memory, so reloading may require signing in again.                                                                                                    |
-| **📸 Offline-First Capture & Memories**        | Integrates `expo-camera`, `expo-image-picker`, and `expo-image`; quick captures without an active trip queue locally in **"Save for Later" (`Xem sau`)** and sync to Cloudinary once attached.                         |
-| **🎨 Design System & Localization**            | **Ocean Teal (`#21B5C3`)** semantic light/dark token architecture (`src/theme`), Roboto typography, safe-area & keyboard handling, and full **Vietnamese / English** i18n (`src/i18n`, Vietnamese default).            |
+| **Maps & GPS** | Mapbox renders maps and routes on native and Web. Turn-by-turn guidance currently runs on Android and uses Geoapify routing through the backend.                                                                       |
+| **Gesture-Driven Timeline & Route Preview** | Built with **Reanimated 4** and **Gesture Handler**: collapsible `35% / 80%` map-timeline split, drag-and-drop stop reordering, locked visited/pinned stop prefixes, and side-by-side Held–Karp optimization previews. |
+| **Authentication & Sessions** | Native stores refresh tokens in SecureStore. Web keeps tokens in memory, so reloading may require signing in again.                                                                                                    |
+| **Offline-First Capture & Memories** | Integrates `expo-camera`, `expo-image-picker`, and `expo-image`; quick captures without an active trip queue locally in **"Save for Later" (`Xem sau`)** and sync to Cloudinary once attached.                         |
+| **Design System & Localization** | **Ocean Teal (`#21B5C3`)** semantic light/dark token architecture (`src/theme`), Roboto typography, safe-area & keyboard handling, and full **Vietnamese / English** i18n (`src/i18n`, Vietnamese default).            |
 
 ---
 

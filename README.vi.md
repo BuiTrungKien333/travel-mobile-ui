@@ -114,11 +114,11 @@ npm run ios
 
 | Hạng mục                                              | Hiện thực kỹ thuật                                                                                                                                                                                                         |
 | :---------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **🗺️ Bản đồ & GPS**                                   | Mapbox hiển thị bản đồ và tuyến đường trên native và Web. Dẫn đường từng chặng hiện chạy trên Android với tuyến Geoapify qua backend.                                                                                      |
-| **👆 Lịch trình tương tác cử chỉ & Xem trước tối ưu** | Xây dựng bằng **Reanimated 4** và **Gesture Handler**: chia màn hình bản đồ/lịch trình co giãn `35% / 80%`, kéo-thả sắp xếp điểm dừng, khóa cố định các điểm đã ghé/ghim và so sánh trực quan phương án tối ưu Held–Karp.  |
-| **🔐 Xác thực & phiên đăng nhập**                     | Native lưu refresh token bằng SecureStore. Web giữ token trong bộ nhớ nên tải lại trang có thể cần đăng nhập lại.                                                                                                          |
-| **📸 Chụp ảnh Offline-First & Nhật ký kỷ niệm**       | Tích hợp `expo-camera`, `expo-image-picker` và `expo-image`; ảnh chụp nhanh chưa gắn chuyến được lưu tạm cục bộ trong mục **Xem sau** và đồng bộ lên Cloudinary khi gắn chuyến.                                            |
-| **🎨 Hệ thống thiết kế & Đa ngôn ngữ**                | Bộ token ngữ nghĩa sáng/tối theo nhận diện **Ocean Teal (`#21B5C3`)** (`src/theme`), phông chữ Roboto, xử lý safe-area & bàn phím chuẩn chỉnh, hỗ trợ đầy đủ **Tiếng Việt / Tiếng Anh** (`src/i18n`, mặc định Tiếng Việt). |
+| **Bản đồ & GPS** | Mapbox hiển thị bản đồ và tuyến đường trên native và Web. Dẫn đường từng chặng hiện chạy trên Android với tuyến Geoapify qua backend.                                                                                      |
+| **Lịch trình tương tác cử chỉ & Xem trước tối ưu** | Xây dựng bằng **Reanimated 4** và **Gesture Handler**: chia màn hình bản đồ/lịch trình co giãn `35% / 80%`, kéo-thả sắp xếp điểm dừng, khóa cố định các điểm đã ghé/ghim và so sánh trực quan phương án tối ưu Held–Karp.  |
+| **Xác thực & phiên đăng nhập** | Native lưu refresh token bằng SecureStore. Web giữ token trong bộ nhớ nên tải lại trang có thể cần đăng nhập lại.                                                                                                          |
+| **Chụp ảnh Offline-First & Nhật ký kỷ niệm** | Tích hợp `expo-camera`, `expo-image-picker` và `expo-image`; ảnh chụp nhanh chưa gắn chuyến được lưu tạm cục bộ trong mục **Xem sau** và đồng bộ lên Cloudinary khi gắn chuyến.                                            |
+| **Hệ thống thiết kế & Đa ngôn ngữ** | Bộ token ngữ nghĩa sáng/tối theo nhận diện **Ocean Teal (`#21B5C3`)** (`src/theme`), phông chữ Roboto, xử lý safe-area & bàn phím chuẩn chỉnh, hỗ trợ đầy đủ **Tiếng Việt / Tiếng Anh** (`src/i18n`, mặc định Tiếng Việt). |
 
 ---
 
